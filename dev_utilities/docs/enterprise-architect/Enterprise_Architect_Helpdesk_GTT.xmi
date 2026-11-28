@@ -1,0 +1,836 @@
+<?xml version="1.0" encoding="windows-1252"?>
+<xmi:XMI xmi:version="2.1" xmlns:uml="http://schema.omg.org/spec/UML/2.1" xmlns:xmi="http://schema.omg.org/spec/XMI/2.1">
+  <xmi:Documentation exporter="Enterprise Architect" exporterVersion="6.5"/>
+  <uml:Model xmi:type="uml:Model" xmi:id="EAID_MODEL_GTT_HELPDESK" name="Helpdesk_Ticketing_PT_Glotra" visibility="public">
+    <packagedElement xmi:type="uml:Package" xmi:id="EAID_PKG_ROOT_HELPDESK" name="Helpdesk Ticketing System PT Global Transformasi Teknologi" visibility="public">
+      <!-- ================= 01. USE CASE MODEL ================= -->
+      <packagedElement xmi:type="uml:Package" xmi:id="EAID_PKG_01_USECASE" name="01. Use Case Model" visibility="public">
+        <packagedElement xmi:type="uml:Actor" xmi:id="EAID_ACT_ADMIN" name="Admin / Helpdesk (Service Delivery Lead)" visibility="public"/>
+        <packagedElement xmi:type="uml:Actor" xmi:id="EAID_ACT_CUST" name="Customer / Klien (Tokenized Self-Service)" visibility="public"/>
+        <packagedElement xmi:type="uml:Actor" xmi:id="EAID_ACT_ENG" name="IT Support Engineer (Technical Specialist)" visibility="public"/>
+        <packagedElement xmi:type="uml:Actor" xmi:id="EAID_ACT_SMTP" name="Universal SMTP (Notification Gateway)" visibility="public"/>
+        <packagedElement xmi:type="uml:UseCase" xmi:id="EAID_UC_01" name="UC-01: Login &amp; Autentikasi RBAC" visibility="public"/>
+        <packagedElement xmi:type="uml:Association" xmi:id="EAID_ASC_6200611E43314D2B877797FA967AE996" name="rel_EAID_ACT_ADMIN_EAID_UC_01" visibility="public">
+          <memberEnd xmi:idref="EAID_ACT_ADMIN"/>
+          <memberEnd xmi:idref="EAID_UC_01"/>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Association" xmi:id="EAID_ASC_D45BAF77E3B041669B3029037A31A321" name="rel_EAID_ACT_ENG_EAID_UC_01" visibility="public">
+          <memberEnd xmi:idref="EAID_ACT_ENG"/>
+          <memberEnd xmi:idref="EAID_UC_01"/>
+        </packagedElement>
+        <packagedElement xmi:type="uml:UseCase" xmi:id="EAID_UC_02" name="UC-02: Kelola Pengguna &amp; Hak Akses (Staff Engineer &amp; Admin)" visibility="public"/>
+        <packagedElement xmi:type="uml:Association" xmi:id="EAID_ASC_62F362F401514A18BC5AF4C7E2ED7119" name="rel_EAID_ACT_ADMIN_EAID_UC_02" visibility="public">
+          <memberEnd xmi:idref="EAID_ACT_ADMIN"/>
+          <memberEnd xmi:idref="EAID_UC_02"/>
+        </packagedElement>
+        <packagedElement xmi:type="uml:UseCase" xmi:id="EAID_UC_03" name="UC-03: Kelola Data Pelanggan &amp; Kontak PIC Perusahaan" visibility="public"/>
+        <packagedElement xmi:type="uml:Association" xmi:id="EAID_ASC_1AAC309FEBC346688EDF24579357C5A7" name="rel_EAID_ACT_ADMIN_EAID_UC_03" visibility="public">
+          <memberEnd xmi:idref="EAID_ACT_ADMIN"/>
+          <memberEnd xmi:idref="EAID_UC_03"/>
+        </packagedElement>
+        <packagedElement xmi:type="uml:UseCase" xmi:id="EAID_UC_04" name="UC-04: Kelola Kebijakan &amp; Matriks SLA (8x5 Gold / 24x7 Platinum)" visibility="public"/>
+        <packagedElement xmi:type="uml:Association" xmi:id="EAID_ASC_87AE627A67564F158FA79D4E4725E632" name="rel_EAID_ACT_ADMIN_EAID_UC_04" visibility="public">
+          <memberEnd xmi:idref="EAID_ACT_ADMIN"/>
+          <memberEnd xmi:idref="EAID_UC_04"/>
+        </packagedElement>
+        <packagedElement xmi:type="uml:UseCase" xmi:id="EAID_UC_05" name="UC-05: Pembuatan Tiket Insiden Baru &amp; Auto Kalkulasi Tenggat SLA" visibility="public"/>
+        <packagedElement xmi:type="uml:Association" xmi:id="EAID_ASC_9001846F275B41D1BAF1DB12B76FF456" name="rel_EAID_ACT_ADMIN_EAID_UC_05" visibility="public">
+          <memberEnd xmi:idref="EAID_ACT_ADMIN"/>
+          <memberEnd xmi:idref="EAID_UC_05"/>
+        </packagedElement>
+        <packagedElement xmi:type="uml:UseCase" xmi:id="EAID_UC_06" name="UC-06: Penugasan Engineer Pelaksana &amp; Eskalasi Multi-Tier Kasus" visibility="public"/>
+        <packagedElement xmi:type="uml:Association" xmi:id="EAID_ASC_885E93CEAFC24582874AB652EB6ADBEC" name="rel_EAID_ACT_ADMIN_EAID_UC_06" visibility="public">
+          <memberEnd xmi:idref="EAID_ACT_ADMIN"/>
+          <memberEnd xmi:idref="EAID_UC_06"/>
+        </packagedElement>
+        <packagedElement xmi:type="uml:UseCase" xmi:id="EAID_UC_07" name="UC-07: Monitoring Dashboard SLA &amp; Countdown Timer Real-time" visibility="public"/>
+        <packagedElement xmi:type="uml:Association" xmi:id="EAID_ASC_856A7AD7BD3344ABAA95A74371A11C6C" name="rel_EAID_ACT_ADMIN_EAID_UC_07" visibility="public">
+          <memberEnd xmi:idref="EAID_ACT_ADMIN"/>
+          <memberEnd xmi:idref="EAID_UC_07"/>
+        </packagedElement>
+        <packagedElement xmi:type="uml:UseCase" xmi:id="EAID_UC_08" name="UC-08: Verifikasi Hasil Perbaikan &amp; Penutupan Tiket (Closing)" visibility="public"/>
+        <packagedElement xmi:type="uml:Association" xmi:id="EAID_ASC_F4905B442B7444FD97E00B075EDBF11B" name="rel_EAID_ACT_ADMIN_EAID_UC_08" visibility="public">
+          <memberEnd xmi:idref="EAID_ACT_ADMIN"/>
+          <memberEnd xmi:idref="EAID_UC_08"/>
+        </packagedElement>
+        <packagedElement xmi:type="uml:UseCase" xmi:id="EAID_UC_09" name="UC-09: Konfigurasi Universal SMTP Gateway &amp; Kredensial Port" visibility="public"/>
+        <packagedElement xmi:type="uml:Association" xmi:id="EAID_ASC_692EFDA4D90A48CDA34ECEE5B767FD01" name="rel_EAID_ACT_ADMIN_EAID_UC_09" visibility="public">
+          <memberEnd xmi:idref="EAID_ACT_ADMIN"/>
+          <memberEnd xmi:idref="EAID_UC_09"/>
+        </packagedElement>
+        <packagedElement xmi:type="uml:UseCase" xmi:id="EAID_UC_10" name="UC-10: Export Laporan Eksekutif SLA &amp; Audit Trail Keamanan" visibility="public"/>
+        <packagedElement xmi:type="uml:Association" xmi:id="EAID_ASC_60E2CE655F27446782995DC39F6BCDB1" name="rel_EAID_ACT_ADMIN_EAID_UC_10" visibility="public">
+          <memberEnd xmi:idref="EAID_ACT_ADMIN"/>
+          <memberEnd xmi:idref="EAID_UC_10"/>
+        </packagedElement>
+        <packagedElement xmi:type="uml:UseCase" xmi:id="EAID_UC_11" name="UC-11: Monitoring Tiket Real-time via Secure Token Magic Link" visibility="public"/>
+        <packagedElement xmi:type="uml:Association" xmi:id="EAID_ASC_D44880111E2947439919F7702E228C46" name="rel_EAID_ACT_CUST_EAID_UC_11" visibility="public">
+          <memberEnd xmi:idref="EAID_ACT_CUST"/>
+          <memberEnd xmi:idref="EAID_UC_11"/>
+        </packagedElement>
+        <packagedElement xmi:type="uml:UseCase" xmi:id="EAID_UC_12" name="UC-12: Verifikasi Hasil Perbaikan &amp; Konfirmasi Selesai" visibility="public"/>
+        <packagedElement xmi:type="uml:Association" xmi:id="EAID_ASC_E9450A4B31904D1CA7D7AFB48E7856A7" name="rel_EAID_ACT_CUST_EAID_UC_12" visibility="public">
+          <memberEnd xmi:idref="EAID_ACT_CUST"/>
+          <memberEnd xmi:idref="EAID_UC_12"/>
+        </packagedElement>
+        <packagedElement xmi:type="uml:UseCase" xmi:id="EAID_UC_13" name="UC-13: Update Milestone Penanganan dengan Progress % &amp; Bukti Foto" visibility="public"/>
+        <packagedElement xmi:type="uml:Association" xmi:id="EAID_ASC_A8CDA0A113F54C7986B11F4335BDF020" name="rel_EAID_ACT_ENG_EAID_UC_13" visibility="public">
+          <memberEnd xmi:idref="EAID_ACT_ENG"/>
+          <memberEnd xmi:idref="EAID_UC_13"/>
+        </packagedElement>
+        <packagedElement xmi:type="uml:UseCase" xmi:id="EAID_UC_14" name="UC-14: Manajemen Pause &amp; Resume SLA Timer (Kendala Eksternal)" visibility="public"/>
+        <packagedElement xmi:type="uml:Association" xmi:id="EAID_ASC_6419383B143D480EB7C46955BE7DB5AB" name="rel_EAID_ACT_ENG_EAID_UC_14" visibility="public">
+          <memberEnd xmi:idref="EAID_ACT_ENG"/>
+          <memberEnd xmi:idref="EAID_UC_14"/>
+        </packagedElement>
+        <packagedElement xmi:type="uml:UseCase" xmi:id="EAID_UC_15" name="UC-15: Akses &amp; Pengelolaan SOP Knowledge Base Runbook" visibility="public"/>
+        <packagedElement xmi:type="uml:Association" xmi:id="EAID_ASC_6A7DF8BB3EBE4E96AF3ECE1EB1FE5FAF" name="rel_EAID_ACT_ENG_EAID_UC_15" visibility="public">
+          <memberEnd xmi:idref="EAID_ACT_ENG"/>
+          <memberEnd xmi:idref="EAID_UC_15"/>
+        </packagedElement>
+        <packagedElement xmi:type="uml:UseCase" xmi:id="EAID_UC_16" name="UC-16: Penyelesaian Tiket (RCA &amp; Solusi Permanen)" visibility="public"/>
+        <packagedElement xmi:type="uml:Association" xmi:id="EAID_ASC_A9EBF400AAA447C2878500C48635442E" name="rel_EAID_ACT_ENG_EAID_UC_16" visibility="public">
+          <memberEnd xmi:idref="EAID_ACT_ENG"/>
+          <memberEnd xmi:idref="EAID_UC_16"/>
+        </packagedElement>
+        <packagedElement xmi:type="uml:UseCase" xmi:id="EAID_UC_17" name="UC-17: Pengiriman Notifikasi Email Insiden &amp; Peringatan SLA" visibility="public"/>
+        <packagedElement xmi:type="uml:Association" xmi:id="EAID_ASC_B271E8774448436BA8CFFA8D69F7C426" name="rel_EAID_ACT_SMTP_EAID_UC_17" visibility="public">
+          <memberEnd xmi:idref="EAID_ACT_SMTP"/>
+          <memberEnd xmi:idref="EAID_UC_17"/>
+        </packagedElement>
+      </packagedElement>
+      <!-- ================= 02. ACTIVITY MODEL ================= -->
+      <packagedElement xmi:type="uml:Package" xmi:id="EAID_PKG_02_ACTIVITY" name="02. Activity Model" visibility="public">
+        <packagedElement xmi:type="uml:Activity" xmi:id="EAID_ACT_EXISTING" name="Activity Diagram: Alur Sistem Berjalan (Existing Helpdesk Glotra)" visibility="public">
+          <node xmi:type="uml:InitialNode" xmi:id="EAID_NODE_863775D29EAE4847BB7E6AAA225B3BC9" name="Start" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_23FC30F684A34FF4B8C4395D7B50C40D" name="Mengalami kendala operasional / permintaan bantuan IT" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_2135F5A16BAD4289BC04EA667E4C9A89" name="Menyampaikan keluhan via WhatsApp / Email / Telepon" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_9859E7CB303A4DDA903198CCD399C3FC" name="Helpdesk menerima informasi keluhan dari user" visibility="public"/>
+          <node xmi:type="uml:DecisionNode" xmi:id="EAID_NODE_C598790C60F04FC09C36E39EB88523AF" name="Informasi Lengkap?" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_6C9D5777879E40F9B767C69485573CDC" name="Meminta informasi tambahan ke user" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_48D891E05CDD4666A14F9D8A93D22768" name="Melakukan analisa awal dan klasifikasi kendala" visibility="public"/>
+          <node xmi:type="uml:DecisionNode" xmi:id="EAID_NODE_20BEF76FC07D4EF3BD41C8F1736D1A25" name="Bantuan Vendor OEM?" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_40A67D832C3E4481BB94743E2672AC59" name="Koordinasi dengan teknisi vendor third party external" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_44C77829F5EA46BC8AC3B47DD79F848F" name="Melakukan penanganan kendala teknis" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_BD96FF467B3047A39ABBCAF537D8B365" name="Melakukan testing fungsi bersama user" visibility="public"/>
+          <node xmi:type="uml:DecisionNode" xmi:id="EAID_NODE_7E31CB27BEEA483586DA3C9C9482BF59" name="Kendala Selesai?" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_9913DFF679C04F4CA2B9C0E0164A152F" name="Memberikan informasi bahwa kendala sudah selesai" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_ABD46E3ED45E469E845B3B5FA9E2C280" name="Mencatat case yang sudah selesai ke file Excel manual" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_BF9F8C56A8434345B0DB1C1C1BB54C9A" name="Mengisi detail case (tanggal, user, kategori, solusi)" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_FE04D8AF0AC24975920BCDE471FD9F3B" name="Menyimpan file Excel sebagai dokumentasi helpdesk" visibility="public"/>
+          <node xmi:type="uml:ActivityFinalNode" xmi:id="EAID_NODE_765E19D3D358465C89E255CD9C3E8815" name="End" visibility="public"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_7C94A806AEE3444D8E7892E79DEE1BB2" source="EAID_NODE_863775D29EAE4847BB7E6AAA225B3BC9" target="EAID_NODE_23FC30F684A34FF4B8C4395D7B50C40D"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_41D76CECB052440F8F4DACCAB9D812FF" source="EAID_NODE_23FC30F684A34FF4B8C4395D7B50C40D" target="EAID_NODE_2135F5A16BAD4289BC04EA667E4C9A89"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_AC21DE019A2B4AE289C665F4E39BC08E" source="EAID_NODE_2135F5A16BAD4289BC04EA667E4C9A89" target="EAID_NODE_9859E7CB303A4DDA903198CCD399C3FC"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_63B88FD1F0B24F1D95C76FF01C9B4E39" source="EAID_NODE_9859E7CB303A4DDA903198CCD399C3FC" target="EAID_NODE_C598790C60F04FC09C36E39EB88523AF"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_97295E1457274046B3CA0D14AA46E807" source="EAID_NODE_C598790C60F04FC09C36E39EB88523AF" target="EAID_NODE_6C9D5777879E40F9B767C69485573CDC"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_16D32F891CC14F7AA9764CC8BC2A887B" source="EAID_NODE_6C9D5777879E40F9B767C69485573CDC" target="EAID_NODE_48D891E05CDD4666A14F9D8A93D22768"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_6D822C654FC346BBA713D4628619A482" source="EAID_NODE_48D891E05CDD4666A14F9D8A93D22768" target="EAID_NODE_20BEF76FC07D4EF3BD41C8F1736D1A25"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_CB8EC86DF17A4153A930E02DC4F64117" source="EAID_NODE_20BEF76FC07D4EF3BD41C8F1736D1A25" target="EAID_NODE_40A67D832C3E4481BB94743E2672AC59"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_9C1E992DFF8841E09965CB3E4761BF75" source="EAID_NODE_40A67D832C3E4481BB94743E2672AC59" target="EAID_NODE_44C77829F5EA46BC8AC3B47DD79F848F"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_7B4BFFAAB3C9458D8142368030EB3C60" source="EAID_NODE_44C77829F5EA46BC8AC3B47DD79F848F" target="EAID_NODE_BD96FF467B3047A39ABBCAF537D8B365"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_EECF99F7C13F483AA37836E01281BEFA" source="EAID_NODE_BD96FF467B3047A39ABBCAF537D8B365" target="EAID_NODE_7E31CB27BEEA483586DA3C9C9482BF59"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_6246A213A5FA421B84B7831D66AA5ADA" source="EAID_NODE_7E31CB27BEEA483586DA3C9C9482BF59" target="EAID_NODE_9913DFF679C04F4CA2B9C0E0164A152F"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_B4FE2FFFE36749F9823DBBAB132705C0" source="EAID_NODE_9913DFF679C04F4CA2B9C0E0164A152F" target="EAID_NODE_ABD46E3ED45E469E845B3B5FA9E2C280"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_9A2088AA41694CD69D77DCB5F5FD5343" source="EAID_NODE_ABD46E3ED45E469E845B3B5FA9E2C280" target="EAID_NODE_BF9F8C56A8434345B0DB1C1C1BB54C9A"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_7849BD8CC87149CB92C6C750683E801D" source="EAID_NODE_BF9F8C56A8434345B0DB1C1C1BB54C9A" target="EAID_NODE_FE04D8AF0AC24975920BCDE471FD9F3B"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_94CC514A414E464AAA0B0FBB6623EB14" source="EAID_NODE_FE04D8AF0AC24975920BCDE471FD9F3B" target="EAID_NODE_765E19D3D358465C89E255CD9C3E8815"/>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Activity" xmi:id="EAID_ACT_USULAN" name="Activity Diagram: Alur Operasional Sistem Usulan Terintegrasi (5 Swimlanes)" visibility="public">
+          <node xmi:type="uml:InitialNode" xmi:id="EAID_NODE_429C4C7B123B4C20A294139D548942A5" name="Start" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_3DC323B237D940198C98660A62F183F2" name="Customer PIC Melaporkan Insiden IT via Web Portal, Email, atau Hotline" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_C6B0FE976C924DEEA50D539BB93C022E" name="Admin Verifikasi Profil Klien, Kontrak SLA &amp; Kontak PIC" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_0D0A1D237BAD4AD0A05CD1A7D02CA5D2" name="Input Tiket Baru &amp; Opsi Kirim Email Notifikasi (Toggle)" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_A61B8AEB21DD49FE938FD2BF6AC40C3B" name="Sistem Generate Nomor Tiket Unik, Hitung SLA &amp; Tokenize Link" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_2C4D33BB855544C8B2B3AEA0DEF714E5" name="Dispatch Penugasan Tiket ke IT Support Engineer Bertugas" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_49C9952F6B3F483C841A1155774C0CC6" name="Mulai Penanganan (IN_PROGRESS), Stop SLA Respon &amp; Buka SOP KB" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_47D3FDD3FA2348F3A62D34EDB579E238" name="Update Milestone Progres % &amp; Upload Foto Bukti Pengerjaan" visibility="public"/>
+          <node xmi:type="uml:DecisionNode" xmi:id="EAID_NODE_99D01E634CE84884AF6C69FBEE670C9F" name="Pause SLA (Kendala Eksternal)?" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_F7BA3ACDD6A44D9086A13770E83A37BD" name="SLA Freeze: Bekukan Countdown Timer, Simpan Alasan di Tiket" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_71554E9A9823483DB96A2A9E6E6EEEAF" name="Resume SLA Penanganan Kasus" visibility="public"/>
+          <node xmi:type="uml:DecisionNode" xmi:id="EAID_NODE_178055B255A942E2AE3D9E37CF379886" name="Eskalasi Vendor OEM?" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_6C684ED2B50948FBAD382260EE38C7C2" name="Buka Case Dukungan Vendor, Proses RMA Penggantian Suku Cadang" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_2310AB6D1CB447EB9FB1235808758929" name="Input Root Cause Analysis (RCA) &amp; Solusi Permanen Perbaikan" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_30D4C0109881445092442DD36A0C1594" name="Status Tiket = RESOLVED, Kunci Durasi SLA Resolusi" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_C656E05F5880416F9765BDA39602010B" name="Buka Link Tracking Ber-token, Verifikasi Layanan &amp; Konfirmasi Selesai" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_52F7CA0F72214BC08B35BA6C47F2BFBD" name="Admin Verifikasi Hasil Perbaikan &amp; Penutupan Tiket (CLOSED)" visibility="public"/>
+          <node xmi:type="uml:ActivityFinalNode" xmi:id="EAID_NODE_B94C26C023504825B8666408EB7E1A70" name="End" visibility="public"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_33A5ED591CBC4A8B95B0656CD95AD66F" source="EAID_NODE_429C4C7B123B4C20A294139D548942A5" target="EAID_NODE_3DC323B237D940198C98660A62F183F2"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_76632EBC3CC5422881820B3E9A23CBD5" source="EAID_NODE_3DC323B237D940198C98660A62F183F2" target="EAID_NODE_C6B0FE976C924DEEA50D539BB93C022E"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_5CB5D0A9CD6348FAA371A6528B15B98A" source="EAID_NODE_C6B0FE976C924DEEA50D539BB93C022E" target="EAID_NODE_0D0A1D237BAD4AD0A05CD1A7D02CA5D2"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_CB6BE057674849159A468C3661C37002" source="EAID_NODE_0D0A1D237BAD4AD0A05CD1A7D02CA5D2" target="EAID_NODE_A61B8AEB21DD49FE938FD2BF6AC40C3B"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_B6DB6FDB6B9C49E695E62713A25BEB2A" source="EAID_NODE_A61B8AEB21DD49FE938FD2BF6AC40C3B" target="EAID_NODE_2C4D33BB855544C8B2B3AEA0DEF714E5"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_B35BE1781B204BEF98F78385AFCB0DB0" source="EAID_NODE_2C4D33BB855544C8B2B3AEA0DEF714E5" target="EAID_NODE_49C9952F6B3F483C841A1155774C0CC6"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_2FE79D708E344D20BBF0D83AD6ACB077" source="EAID_NODE_49C9952F6B3F483C841A1155774C0CC6" target="EAID_NODE_47D3FDD3FA2348F3A62D34EDB579E238"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_35CC3F0CC4C4431399DCD13884DDF4AB" source="EAID_NODE_47D3FDD3FA2348F3A62D34EDB579E238" target="EAID_NODE_99D01E634CE84884AF6C69FBEE670C9F"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_D2FEADEBBACE4FF399F1D6E77C6A91F8" source="EAID_NODE_99D01E634CE84884AF6C69FBEE670C9F" target="EAID_NODE_F7BA3ACDD6A44D9086A13770E83A37BD"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_88422A143DAC40B2B5F64F4BF665AF4C" source="EAID_NODE_F7BA3ACDD6A44D9086A13770E83A37BD" target="EAID_NODE_71554E9A9823483DB96A2A9E6E6EEEAF"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_8EF92053573A4CD999688EC8F0A88E86" source="EAID_NODE_71554E9A9823483DB96A2A9E6E6EEEAF" target="EAID_NODE_178055B255A942E2AE3D9E37CF379886"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_A23822769E81477DB0A70D51C15F24D2" source="EAID_NODE_178055B255A942E2AE3D9E37CF379886" target="EAID_NODE_6C684ED2B50948FBAD382260EE38C7C2"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_53E1399C3FC14FB183B50BCB55E4DD68" source="EAID_NODE_6C684ED2B50948FBAD382260EE38C7C2" target="EAID_NODE_2310AB6D1CB447EB9FB1235808758929"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_38B5371625F643E1A133A14F44E95D68" source="EAID_NODE_2310AB6D1CB447EB9FB1235808758929" target="EAID_NODE_30D4C0109881445092442DD36A0C1594"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_8E8F88F0283A44B7BA5CF2733174B259" source="EAID_NODE_30D4C0109881445092442DD36A0C1594" target="EAID_NODE_C656E05F5880416F9765BDA39602010B"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_C67391B91AAD491A8B5546FF58A82885" source="EAID_NODE_C656E05F5880416F9765BDA39602010B" target="EAID_NODE_52F7CA0F72214BC08B35BA6C47F2BFBD"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_E03B02A287E64D329B2FCBE8D9A6DC76" source="EAID_NODE_52F7CA0F72214BC08B35BA6C47F2BFBD" target="EAID_NODE_B94C26C023504825B8666408EB7E1A70"/>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Activity" xmi:id="EAID_ACT_01_LOGIN" name="Activity Diagram: 01. Login &amp; Autentikasi RBAC" visibility="public">
+          <node xmi:type="uml:InitialNode" xmi:id="EAID_NODE_409E9FC32F08445282A9E151C313D47A" name="Start" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_6DC9028926C0452EB475E415414632E5" name="Buka Halaman Web Helpdesk &amp; Input Kredensial" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_324D3987D2634CD78508FB18B51E6586" name="Validasi Format Email &amp; Kelengkapan Form" visibility="public"/>
+          <node xmi:type="uml:DecisionNode" xmi:id="EAID_NODE_CE90F2DD5C8C444EACB38774D35FD8A4" name="Form Valid?" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_828711621DA24F7CAD98151E58A18F44" name="POST /api/auth/login" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_4B9459ED64064C99820AB174278F1E2D" name="Cari User Aktif di DB &amp; Bandingkan Hash Bcrypt" visibility="public"/>
+          <node xmi:type="uml:DecisionNode" xmi:id="EAID_NODE_CC1778BD002D4EF484D5C9959838F536" name="Autentik?" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_00C200BD4CFF4F6DA3075C2B89445572" name="Generate JWT Token &amp; Return User Role" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_6A27AF244AAC409291BEC515053926DC" name="Simpan JWT di Pinia Store &amp; Redirect Role" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_14AC2670776947B987383CB924879DAA" name="Menerima Tampilan Dashboard Sistem Sesuai Role" visibility="public"/>
+          <node xmi:type="uml:ActivityFinalNode" xmi:id="EAID_NODE_E59C27D54C4B4921887A0DD067F54A85" name="End" visibility="public"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_32EA9014987C4A02B83C00DC2CAC03EB" source="EAID_NODE_409E9FC32F08445282A9E151C313D47A" target="EAID_NODE_6DC9028926C0452EB475E415414632E5"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_56C6B0E7D3AF431AA3801EC2353D345F" source="EAID_NODE_6DC9028926C0452EB475E415414632E5" target="EAID_NODE_324D3987D2634CD78508FB18B51E6586"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_AF50D5CEEBD14B94B777D3A877FBD753" source="EAID_NODE_324D3987D2634CD78508FB18B51E6586" target="EAID_NODE_CE90F2DD5C8C444EACB38774D35FD8A4"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_97EBB37C01224F7DBEB9442280B5D80D" source="EAID_NODE_CE90F2DD5C8C444EACB38774D35FD8A4" target="EAID_NODE_828711621DA24F7CAD98151E58A18F44"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_63F5601FABDA47BEABB06F03CDF89E3B" source="EAID_NODE_828711621DA24F7CAD98151E58A18F44" target="EAID_NODE_4B9459ED64064C99820AB174278F1E2D"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_0CD5EDD95849421EAB75AAD1A46A063D" source="EAID_NODE_4B9459ED64064C99820AB174278F1E2D" target="EAID_NODE_CC1778BD002D4EF484D5C9959838F536"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_49BADA0304414A3F85B36D200B06DA9C" source="EAID_NODE_CC1778BD002D4EF484D5C9959838F536" target="EAID_NODE_00C200BD4CFF4F6DA3075C2B89445572"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_B170493D82CF4E32B76B1C2B1678438C" source="EAID_NODE_00C200BD4CFF4F6DA3075C2B89445572" target="EAID_NODE_6A27AF244AAC409291BEC515053926DC"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_8F34D1F59AA1415EA4DA7B9DB51D79D4" source="EAID_NODE_6A27AF244AAC409291BEC515053926DC" target="EAID_NODE_14AC2670776947B987383CB924879DAA"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_D0C1D77086B7462687B8CD5EB80F7129" source="EAID_NODE_14AC2670776947B987383CB924879DAA" target="EAID_NODE_E59C27D54C4B4921887A0DD067F54A85"/>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Activity" xmi:id="EAID_ACT_02_USER" name="Activity Diagram: 02. Kelola Pengguna &amp; Hak Akses (Staff Users)" visibility="public">
+          <node xmi:type="uml:InitialNode" xmi:id="EAID_NODE_48376F2B8191435BBA0FB6A851A296C2" name="Start" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_AD8F3A5679174FFB93C60B970303671D" name="Buka Menu Kelola Pengguna &amp; Klik Tambah Pengguna" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_8B8FE6932CE34C75A9BA678AD993D53E" name="Input Nama, Email, Password, No Telp &amp; Role (ADMIN/ENGINEER)" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_E3C0F7D97AB644D191F17A1F4DF1F9E9" name="Validasi Format Email &amp; Kelengkapan Form" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_BAF518DCDB65424D930A67E383A7C14B" name="Cek Duplikasi Email di Database" visibility="public"/>
+          <node xmi:type="uml:DecisionNode" xmi:id="EAID_NODE_F4F0D994CB60407BABA08B820306105D" name="Email Unik?" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_247A330B52314B6A8A972F3009619C8D" name="Hash Password (Bcrypt Salt 10) &amp; INSERT INTO users" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_C3BB9662B78148BEB48E597F436FA0BE" name="Tampilkan Toast Sukses &amp; Perbarui Tabel Pengguna" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_DC27B08BB49B434199F967AA5A984BFB" name="Akun Aktif &amp; Siap Digunakan Sesuai Hak Akses Role" visibility="public"/>
+          <node xmi:type="uml:ActivityFinalNode" xmi:id="EAID_NODE_4832AEFEAEC14174B4C2ADA018C03B2B" name="End" visibility="public"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_BD3BF556A6A4482BAA5C49CC134C156D" source="EAID_NODE_48376F2B8191435BBA0FB6A851A296C2" target="EAID_NODE_AD8F3A5679174FFB93C60B970303671D"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_719D53AAD6424BC2A364B89230C1FD62" source="EAID_NODE_AD8F3A5679174FFB93C60B970303671D" target="EAID_NODE_8B8FE6932CE34C75A9BA678AD993D53E"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_E7083D5DA5EC46AD90821B4FDE8DA078" source="EAID_NODE_8B8FE6932CE34C75A9BA678AD993D53E" target="EAID_NODE_E3C0F7D97AB644D191F17A1F4DF1F9E9"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_607DB990FA884FB9B90F85E002D98BE2" source="EAID_NODE_E3C0F7D97AB644D191F17A1F4DF1F9E9" target="EAID_NODE_BAF518DCDB65424D930A67E383A7C14B"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_C22946FF0E9447DAB7CFB32475990307" source="EAID_NODE_BAF518DCDB65424D930A67E383A7C14B" target="EAID_NODE_F4F0D994CB60407BABA08B820306105D"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_0A59F81D19F44B45A25E6E4E17ED023D" source="EAID_NODE_F4F0D994CB60407BABA08B820306105D" target="EAID_NODE_247A330B52314B6A8A972F3009619C8D"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_546CEA2B5F484C4C8CC5549921E31E5A" source="EAID_NODE_247A330B52314B6A8A972F3009619C8D" target="EAID_NODE_C3BB9662B78148BEB48E597F436FA0BE"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_71D003BA2A914FE194C2797FD6AAAECA" source="EAID_NODE_C3BB9662B78148BEB48E597F436FA0BE" target="EAID_NODE_DC27B08BB49B434199F967AA5A984BFB"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_AE4146003A144C038E7AB554468E1EE9" source="EAID_NODE_DC27B08BB49B434199F967AA5A984BFB" target="EAID_NODE_4832AEFEAEC14174B4C2ADA018C03B2B"/>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Activity" xmi:id="EAID_ACT_03_CUSTOMER" name="Activity Diagram: 03. Kelola Data Pelanggan &amp; Kontak PIC Perusahaan" visibility="public">
+          <node xmi:type="uml:InitialNode" xmi:id="EAID_NODE_A86D8FF097BB4850B37FBB621B4BC24C" name="Start" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_4A42339018904799833D31D04CA6B008" name="Buka Menu Master Pelanggan &amp; Klik Registrasi Mitra Baru" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_F8966EC8DA904169BF8E4431AEF01913" name="Input Profil Perusahaan, Alamat, Kontrak &amp; Multi Kontak PIC" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_B4A3657CCBCB4F1183161C4AB73F087C" name="Validasi Format Email PIC &amp; Kelengkapan Atribut Wajib" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_7D940C46BD214E53B84B429897C98C11" name="POST /api/customers (Kirim Payload Registrasi)" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_A522A0171EA94F118B60B6440613729A" name="Cek Keunikan Perusahaan &amp; Simpan ke Tabel customers" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_B782BCFA9353472887729C3F6D9A6D75" name="Simpan Daftar PIC Narahubung ke Tabel customer_pics (1:N)" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_C4ED2319C6974D8280C57CA3A80AD183" name="Tampilkan Modal Sukses &amp; Render Direktori Pelanggan Aktif" visibility="public"/>
+          <node xmi:type="uml:ActivityFinalNode" xmi:id="EAID_NODE_DC3186E24E774F47B79DFCB8CA68562D" name="End" visibility="public"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_DE9A1C7CFD00421B8CA6DF77B71EEBFF" source="EAID_NODE_A86D8FF097BB4850B37FBB621B4BC24C" target="EAID_NODE_4A42339018904799833D31D04CA6B008"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_3BE6D5C515BE4A07BE4676306C153AE6" source="EAID_NODE_4A42339018904799833D31D04CA6B008" target="EAID_NODE_F8966EC8DA904169BF8E4431AEF01913"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_D192DBFB33F041A5848CB5B6CCD3D5A4" source="EAID_NODE_F8966EC8DA904169BF8E4431AEF01913" target="EAID_NODE_B4A3657CCBCB4F1183161C4AB73F087C"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_715128E80BDB454D9B216FACC093FB05" source="EAID_NODE_B4A3657CCBCB4F1183161C4AB73F087C" target="EAID_NODE_7D940C46BD214E53B84B429897C98C11"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_C7F4811A1C994EA3A992A45D363F3050" source="EAID_NODE_7D940C46BD214E53B84B429897C98C11" target="EAID_NODE_A522A0171EA94F118B60B6440613729A"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_C8D1A734BF8A4E4F8345F7640ADC7D2E" source="EAID_NODE_A522A0171EA94F118B60B6440613729A" target="EAID_NODE_B782BCFA9353472887729C3F6D9A6D75"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_0E421114CCE6443891D7F2F148E484BE" source="EAID_NODE_B782BCFA9353472887729C3F6D9A6D75" target="EAID_NODE_C4ED2319C6974D8280C57CA3A80AD183"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_5D93C882617F4EEFA3E0801F7B4A7BC4" source="EAID_NODE_C4ED2319C6974D8280C57CA3A80AD183" target="EAID_NODE_DC3186E24E774F47B79DFCB8CA68562D"/>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Activity" xmi:id="EAID_ACT_04_SLA_POLICY" name="Activity Diagram: 04. Kelola Kebijakan &amp; Matriks SLA (8x5 Gold / 24x7 Platinum)" visibility="public">
+          <node xmi:type="uml:InitialNode" xmi:id="EAID_NODE_D7A7EF0026234F26A67025E3194F0282" name="Start" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_B5B48BA3BA3D496FAA557D80E577119D" name="Buka Menu Pengaturan Matriks SLA &amp; Pilih Paket (8x5 / 24x7)" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_8AD18BEADE2647D9872C76C113AC3196" name="Tentukan Target Waktu Respon &amp; Resolusi per Severity (P1, P2, P3)" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_63B740007F1C4FCF957EB7466F7591A4" name="Validasi Aturan Jam Kerja Operasional &amp; Hari Libur" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_8401E2DB73134BBEB7FEEE21AC8AF77B" name="PUT /api/sla-policies/:tierId (Kirim Pembaharuan Matriks)" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_F4334297F3884BF784AA08B00424C16D" name="Perbarui Data di sla_policies &amp; Kalkulasi Ulang Baseline" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_178F8CEA61EE4D1CAFC1871E6B43AE57" name="Catat Perubahan Parameter di Tabel Audit Log Keamanan" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_92FB79E338DB4444B5E74C2C886E8540" name="Tampilkan Toast Matriks Diperbarui &amp; Render Kebijakan SLA Aktif" visibility="public"/>
+          <node xmi:type="uml:ActivityFinalNode" xmi:id="EAID_NODE_AD6F91F6D85546DB90FE6791AC0AFD5E" name="End" visibility="public"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_A835389739A741FF93ABB2883DA23AD7" source="EAID_NODE_D7A7EF0026234F26A67025E3194F0282" target="EAID_NODE_B5B48BA3BA3D496FAA557D80E577119D"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_5B586AEA8F704F71AA577A1D7B6747CE" source="EAID_NODE_B5B48BA3BA3D496FAA557D80E577119D" target="EAID_NODE_8AD18BEADE2647D9872C76C113AC3196"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_E8A042ADF0064E079489CCBD928BFF1B" source="EAID_NODE_8AD18BEADE2647D9872C76C113AC3196" target="EAID_NODE_63B740007F1C4FCF957EB7466F7591A4"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_22C49AAECD8E41E780DB26C24F08C240" source="EAID_NODE_63B740007F1C4FCF957EB7466F7591A4" target="EAID_NODE_8401E2DB73134BBEB7FEEE21AC8AF77B"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_D5D603033C494802BBF5DF54DCE2594F" source="EAID_NODE_8401E2DB73134BBEB7FEEE21AC8AF77B" target="EAID_NODE_F4334297F3884BF784AA08B00424C16D"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_F68BB95A43094B3E8B7060215242AA21" source="EAID_NODE_F4334297F3884BF784AA08B00424C16D" target="EAID_NODE_178F8CEA61EE4D1CAFC1871E6B43AE57"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_4263061EB777492C97EF299DB899CB11" source="EAID_NODE_178F8CEA61EE4D1CAFC1871E6B43AE57" target="EAID_NODE_92FB79E338DB4444B5E74C2C886E8540"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_CF940E59E9564DEFB52D21AD3E1C37FE" source="EAID_NODE_92FB79E338DB4444B5E74C2C886E8540" target="EAID_NODE_AD6F91F6D85546DB90FE6791AC0AFD5E"/>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Activity" xmi:id="EAID_ACT_05_CREATE_TICKET" name="Activity Diagram: 05. Pembuatan Tiket Insiden Baru &amp; Auto Kalkulasi Tenggat SLA" visibility="public">
+          <node xmi:type="uml:InitialNode" xmi:id="EAID_NODE_01BFAF1BE3994C448AAE6517D8F63EA3" name="Start" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_0D4277D1783C4233924D8307DE8F2CE3" name="Pilih Pelanggan, Kontak PIC, Kategori Gangguan &amp; Severity" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_93A484C106894905AB04CDDDF4A9B95A" name="Input Judul, Deskripsi Masalah, Lampiran &amp; Toggle Notifikasi" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_AD20A4D4B26A453F977D364BBC5B60A6" name="Validasi Kelengkapan Data &amp; Verifikasi Sisa Kuota Tiket" visibility="public"/>
+          <node xmi:type="uml:DecisionNode" xmi:id="EAID_NODE_A842A886D14B4C78ABD7DEC6AD036759" name="Sisa Kuota Tersedia?" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_15B74FD36C3343639431A066532D3C9B" name="POST /api/tickets (Kirim Payload Registrasi Kasus)" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_3389345AD97D46DBB05781C028C77F92" name="Generate Nomor TICK-YYYYMMDD-XXXX &amp; Enkripsi Magic Link Token" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_F81306175F3449D6989A707C3978AB6B" name="Hitung Batas SLA Respon/Resolusi (Berdasarkan Jam Kerja Kontrak)" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_BDD97BBFAC5741FEA756E08B07E0E693" name="INSERT INTO tickets &amp; Potong Sisa Kuota Tiket Mitra (Balance - 1)" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_72334ABF42594DC1882E5A08AE6FF258" name="Redirect ke Halaman Detail Tiket &amp; Timer SLA Berjalan Aktif" visibility="public"/>
+          <node xmi:type="uml:ActivityFinalNode" xmi:id="EAID_NODE_11A597BA53D04C14B4B0F1BB7BF9DA13" name="End" visibility="public"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_58D120DB322B49748EA63374C512F523" source="EAID_NODE_01BFAF1BE3994C448AAE6517D8F63EA3" target="EAID_NODE_0D4277D1783C4233924D8307DE8F2CE3"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_3AC00753C7E843E39D9887237F06B397" source="EAID_NODE_0D4277D1783C4233924D8307DE8F2CE3" target="EAID_NODE_93A484C106894905AB04CDDDF4A9B95A"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_9C4B09AC08A945EBB0662D05E1E927D0" source="EAID_NODE_93A484C106894905AB04CDDDF4A9B95A" target="EAID_NODE_AD20A4D4B26A453F977D364BBC5B60A6"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_4425F67D41E447C2A9F7B449835D6C35" source="EAID_NODE_AD20A4D4B26A453F977D364BBC5B60A6" target="EAID_NODE_A842A886D14B4C78ABD7DEC6AD036759"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_FEAE57482F9A48259362249BE4736451" source="EAID_NODE_A842A886D14B4C78ABD7DEC6AD036759" target="EAID_NODE_15B74FD36C3343639431A066532D3C9B"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_C188C44F2ECF4C46A4ED7B445724CCAF" source="EAID_NODE_15B74FD36C3343639431A066532D3C9B" target="EAID_NODE_3389345AD97D46DBB05781C028C77F92"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_C6FE49654226462FA2DDAC6445386A61" source="EAID_NODE_3389345AD97D46DBB05781C028C77F92" target="EAID_NODE_F81306175F3449D6989A707C3978AB6B"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_1A6A9FCB8CD941DAACFCC14B1DC3BE9B" source="EAID_NODE_F81306175F3449D6989A707C3978AB6B" target="EAID_NODE_BDD97BBFAC5741FEA756E08B07E0E693"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_559BAA8BEC1642B78E99183122DBBA3E" source="EAID_NODE_BDD97BBFAC5741FEA756E08B07E0E693" target="EAID_NODE_72334ABF42594DC1882E5A08AE6FF258"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_946BE7C702A44B28855A01E124DAC54D" source="EAID_NODE_72334ABF42594DC1882E5A08AE6FF258" target="EAID_NODE_11A597BA53D04C14B4B0F1BB7BF9DA13"/>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Activity" xmi:id="EAID_ACT_06_DISPATCH" name="Activity Diagram: 06. Penugasan Engineer Pelaksana &amp; Eskalasi Multi-Tier Kasus" visibility="public">
+          <node xmi:type="uml:InitialNode" xmi:id="EAID_NODE_EC5C573D4EC64217BEFF71939D2EBC4E" name="Start" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_473663E2DE0B40E19A082414B74C7D66" name="Buka Antrean Tiket Terbuka &amp; Tinjau Severity Insiden" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_8E37461663A7400DA935B9A0750A900E" name="Pilih IT Support Engineer Sesuai Spesialisasi &amp; Beban Kerja" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_E07CB428523E493CB59536E016B164E5" name="PUT /api/tickets/:id/assign (Kirim Permintaan Dispatch)" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_BB0D5CF2E89B46C080C9C48C93690327" name="UPDATE tickets SET assignedToId, status = &#x27;ASSIGNED&#x27;" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_4008A805D07B4D4DAF4639C8501BA84B" name="INSERT INTO ticket_milestones (Catat Log Penugasan Engineer)" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_7F94264523CB4FFD874DA9041913EB5B" name="Tampilkan Toast Sukses &amp; Update Badge Status ASSIGNED" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_132E249D3677478DB650CB21B0FB1CB7" name="Engineer Menerima Tugas Insiden di Daftar Pekerjaan" visibility="public"/>
+          <node xmi:type="uml:ActivityFinalNode" xmi:id="EAID_NODE_D3E4528E81104C328E53CA16CEEF757E" name="End" visibility="public"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_6A282A30FB634B31A6817A6A36E1FB67" source="EAID_NODE_EC5C573D4EC64217BEFF71939D2EBC4E" target="EAID_NODE_473663E2DE0B40E19A082414B74C7D66"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_8CE5F1ACC29542C3B34E30107BB60490" source="EAID_NODE_473663E2DE0B40E19A082414B74C7D66" target="EAID_NODE_8E37461663A7400DA935B9A0750A900E"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_0697F2539A6F44A7AD2C0CA29365541D" source="EAID_NODE_8E37461663A7400DA935B9A0750A900E" target="EAID_NODE_E07CB428523E493CB59536E016B164E5"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_1BD079FADD734CEA96CCB13CC07FCA41" source="EAID_NODE_E07CB428523E493CB59536E016B164E5" target="EAID_NODE_BB0D5CF2E89B46C080C9C48C93690327"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_0E30366FA2EF46F8A9DC02258B517155" source="EAID_NODE_BB0D5CF2E89B46C080C9C48C93690327" target="EAID_NODE_4008A805D07B4D4DAF4639C8501BA84B"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_8C1478618FDD49FD8FB8459275D20317" source="EAID_NODE_4008A805D07B4D4DAF4639C8501BA84B" target="EAID_NODE_7F94264523CB4FFD874DA9041913EB5B"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_ED032656FFFB456DB394DB28C5B2E1B2" source="EAID_NODE_7F94264523CB4FFD874DA9041913EB5B" target="EAID_NODE_132E249D3677478DB650CB21B0FB1CB7"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_4514ABC573BC411989D9AC9ACB287F3E" source="EAID_NODE_132E249D3677478DB650CB21B0FB1CB7" target="EAID_NODE_D3E4528E81104C328E53CA16CEEF757E"/>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Activity" xmi:id="EAID_ACT_07_DASHBOARD" name="Activity Diagram: 07. Monitoring Dashboard SLA &amp; Countdown Timer Real-time" visibility="public">
+          <node xmi:type="uml:InitialNode" xmi:id="EAID_NODE_8D93767DD78D4B29A346DBFE47C8125E" name="Start" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_81419C90810B480C87CA218A70A1C88E" name="Akses Halaman Dashboard Utama Monitoring SLA 24x7" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_52809F6C3F17452EA8FF743492E1CF75" name="Request Metrik Agregasi SLA: GET /api/dashboard/sla-metrics" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_082152FC62EE4038B66F293CB5DFCACF" name="Query Tiket Aktif Berjalan (SELECT WHERE status != &#x27;CLOSED&#x27;)" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_AEA6D03243664930BC5B52B3C393E1F3" name="Hitung Sisa Waktu SLA, Durasi Terjeda &amp; Persentase Kepatuhan %" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_289D31D0A5B54AB3A4D4503B50D26DBE" name="Render Metrik KPI, Donut Chart &amp; Inisialisasi Countdown Timer" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_6777428440B74D15BD81D001176A21B9" name="Background Interval Polling Tiap Detik (Deteksi Sisa &amp;lt; 1 Jam)" visibility="public"/>
+          <node xmi:type="uml:DecisionNode" xmi:id="EAID_NODE_74612B7B19F74DB18A47FABFF9D5F438" name="Sisa Waktu &amp;lt; 1 Jam?" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_5F45CD17D2434D3F9EA1B8EC85268E81" name="Tampilkan Visual Alarm: Badge Kuning / Merah" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_048C818073474125B449475BD8ED910A" name="Tampilkan Visual Normal: Badge Hijau Terkendali" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_4DAEA41675ED4241BAE0995C64685CC8" name="Admin Memantau Kesehatan SLA Secara Real-time Tanpa Reload" visibility="public"/>
+          <node xmi:type="uml:ActivityFinalNode" xmi:id="EAID_NODE_DD4BAE737F4241B0926780E765EF7A55" name="End" visibility="public"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_77CB4114A1E54175AE011B81E389CC8D" source="EAID_NODE_8D93767DD78D4B29A346DBFE47C8125E" target="EAID_NODE_81419C90810B480C87CA218A70A1C88E"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_21CE3CB0E5AE40F6BC706743A2771904" source="EAID_NODE_81419C90810B480C87CA218A70A1C88E" target="EAID_NODE_52809F6C3F17452EA8FF743492E1CF75"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_F5803D55398A4E59B25AFBC66F8F426C" source="EAID_NODE_52809F6C3F17452EA8FF743492E1CF75" target="EAID_NODE_082152FC62EE4038B66F293CB5DFCACF"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_C117E590535B4B66B5C8822E3F9C8F34" source="EAID_NODE_082152FC62EE4038B66F293CB5DFCACF" target="EAID_NODE_AEA6D03243664930BC5B52B3C393E1F3"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_DDC11509F0F44E7D8A18345EB729D1E4" source="EAID_NODE_AEA6D03243664930BC5B52B3C393E1F3" target="EAID_NODE_289D31D0A5B54AB3A4D4503B50D26DBE"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_FC19C4646A1C4B519FA2944A355CF614" source="EAID_NODE_289D31D0A5B54AB3A4D4503B50D26DBE" target="EAID_NODE_6777428440B74D15BD81D001176A21B9"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_7CA5FF2568704A1B8DDDCF2546940759" source="EAID_NODE_6777428440B74D15BD81D001176A21B9" target="EAID_NODE_74612B7B19F74DB18A47FABFF9D5F438"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_D64D1125AD4F4A1BB31B619CDDAD584F" source="EAID_NODE_74612B7B19F74DB18A47FABFF9D5F438" target="EAID_NODE_5F45CD17D2434D3F9EA1B8EC85268E81"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_0884AA5ACD2D49818EEAB83BCD8335A2" source="EAID_NODE_5F45CD17D2434D3F9EA1B8EC85268E81" target="EAID_NODE_048C818073474125B449475BD8ED910A"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_19C38814C20742C1AFAFDF873E515358" source="EAID_NODE_048C818073474125B449475BD8ED910A" target="EAID_NODE_4DAEA41675ED4241BAE0995C64685CC8"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_F83D6C4B307C4B4FAC4A3521A8790546" source="EAID_NODE_4DAEA41675ED4241BAE0995C64685CC8" target="EAID_NODE_DD4BAE737F4241B0926780E765EF7A55"/>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Activity" xmi:id="EAID_ACT_08_CLOSING" name="Activity Diagram: 08. Verifikasi Hasil Perbaikan &amp; Penutupan Tiket (Closing)" visibility="public">
+          <node xmi:type="uml:InitialNode" xmi:id="EAID_NODE_4D502DFACDF44C2BA35DBFA198A12BC5" name="Start" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_0982DDD4E05E4E44AA08B48FEA9488BC" name="Buka Detail Tiket Status RESOLVED &amp; Tinjau Bukti Foto / RCA" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_90EE330C9C2C4880AC564EF48524CCC9" name="Verifikasi Pemulihan Layanan Klien &amp; Cek Konfirmasi Narahubung" visibility="public"/>
+          <node xmi:type="uml:DecisionNode" xmi:id="EAID_NODE_3FD8E6FEA070478C97B7CE64760D1AB2" name="Hasil Verifikasi Sesuai?" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_3B4E7911B067453BB35A24781715A87B" name="Klik Tombol Tutup Tiket: PUT /api/tickets/:id/close" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_EFF07C2BEB3F43669E38B46438351D59" name="UPDATE tickets SET status = &#x27;CLOSED&#x27;, closedAt = NOW()" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_DC752441416B4798BC09BBED0CB890C3" name="INSERT INTO audit_logs (Rekam Closing Tiket oleh Admin)" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_A05C3FB365A0476ABF316DE7C236F2AB" name="Perbarui Badge Menjadi CLOSED &amp; Nonaktifkan Kontrol Pengerjaan" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_F7DB77184BC4474F863879683AF17E3A" name="Tiket Resmi Selesai Ditutup &amp; Riwayat Terkunci Permanen" visibility="public"/>
+          <node xmi:type="uml:ActivityFinalNode" xmi:id="EAID_NODE_DCCEB122BFB74412B3385EB376E671D4" name="End" visibility="public"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_C00F2D02B527405CB6FD4F2867F23B82" source="EAID_NODE_4D502DFACDF44C2BA35DBFA198A12BC5" target="EAID_NODE_0982DDD4E05E4E44AA08B48FEA9488BC"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_515EED830CA24051A14BBD96EED1958B" source="EAID_NODE_0982DDD4E05E4E44AA08B48FEA9488BC" target="EAID_NODE_90EE330C9C2C4880AC564EF48524CCC9"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_778BC2D38859479AB21369298F563EC6" source="EAID_NODE_90EE330C9C2C4880AC564EF48524CCC9" target="EAID_NODE_3FD8E6FEA070478C97B7CE64760D1AB2"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_655CF94487ED4C1C8D8EDC07429F16A6" source="EAID_NODE_3FD8E6FEA070478C97B7CE64760D1AB2" target="EAID_NODE_3B4E7911B067453BB35A24781715A87B"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_A551E9343EEE4AA1868BD4B5EEDA0DD5" source="EAID_NODE_3B4E7911B067453BB35A24781715A87B" target="EAID_NODE_EFF07C2BEB3F43669E38B46438351D59"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_7DE032333D5A4D13B564176AF87B382A" source="EAID_NODE_EFF07C2BEB3F43669E38B46438351D59" target="EAID_NODE_DC752441416B4798BC09BBED0CB890C3"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_6B393EE29B2F42A4A721B2463051C388" source="EAID_NODE_DC752441416B4798BC09BBED0CB890C3" target="EAID_NODE_A05C3FB365A0476ABF316DE7C236F2AB"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_CB3272F8388140CB80E7F98BE3C581A0" source="EAID_NODE_A05C3FB365A0476ABF316DE7C236F2AB" target="EAID_NODE_F7DB77184BC4474F863879683AF17E3A"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_7C8F192649204F1394C5E85C6301C193" source="EAID_NODE_F7DB77184BC4474F863879683AF17E3A" target="EAID_NODE_DCCEB122BFB74412B3385EB376E671D4"/>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Activity" xmi:id="EAID_ACT_09_SMTP" name="Activity Diagram: 09. Konfigurasi Universal SMTP Gateway &amp; Kredensial Port" visibility="public">
+          <node xmi:type="uml:InitialNode" xmi:id="EAID_NODE_8DF35BB2251B477C8B173869E4F19E1B" name="Start" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_BC9F772738924213858FD9320DACE899" name="Buka Menu Pengaturan Email &amp; Tab Universal SMTP Gateway" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_59FB2E764C5F4C53BDF592F830A730AB" name="Input SMTP Host, Port (587/465 TLS), Username, Password &amp; Sender" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_AA8952A320F24B67B86D13419699978B" name="POST /api/settings/smtp/test (Kirim Uji Handshake)" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_A39E31F47AED499EACA661F646C57971" name="Inisialisasi Nodemailer Transporter &amp; Lakukan TCP Handshake TLS" visibility="public"/>
+          <node xmi:type="uml:DecisionNode" xmi:id="EAID_NODE_66FDEBFF6606495F9B45FAE0732C836E" name="Handshake Berhasil (250 OK)?" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_DA93352C2D8343E5B3BF795F5F3DEE5F" name="Tampilkan Pesan Error: Kredensial / Port Ditolak" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_169749CED28042D7A7A9DAC2745F9825" name="Tampilkan Indikator Verified Hijau &amp; Aktifkan Tombol Simpan" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_8113FA571E0741248B2176468EDD4D54" name="Klik Simpan: Konfigurasi Terenkripsi Disimpan di Database" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_BC08DE920C3541B79EB86851C2209AAD" name="Gateway SMTP Aktif Siap Kirim Email Notifikasi Insiden" visibility="public"/>
+          <node xmi:type="uml:ActivityFinalNode" xmi:id="EAID_NODE_955D3C93E21E4F33881AB9E6E5626318" name="End" visibility="public"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_24DE7AE0268E4D129278AB86521C59B1" source="EAID_NODE_8DF35BB2251B477C8B173869E4F19E1B" target="EAID_NODE_BC9F772738924213858FD9320DACE899"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_48B34E684702472098A6C8CF6B28E5CC" source="EAID_NODE_BC9F772738924213858FD9320DACE899" target="EAID_NODE_59FB2E764C5F4C53BDF592F830A730AB"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_45F6CFDAFAAC4AB5AF0695A41F364384" source="EAID_NODE_59FB2E764C5F4C53BDF592F830A730AB" target="EAID_NODE_AA8952A320F24B67B86D13419699978B"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_36635A4C2BE54126858E09B7838D3981" source="EAID_NODE_AA8952A320F24B67B86D13419699978B" target="EAID_NODE_A39E31F47AED499EACA661F646C57971"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_E9302880C0A94C458B3526FC6595F8CC" source="EAID_NODE_A39E31F47AED499EACA661F646C57971" target="EAID_NODE_66FDEBFF6606495F9B45FAE0732C836E"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_9C7CFFE2A32447D4852E1F02FA2237D8" source="EAID_NODE_66FDEBFF6606495F9B45FAE0732C836E" target="EAID_NODE_DA93352C2D8343E5B3BF795F5F3DEE5F"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_2F1C2F0CD36948E78819D42907CC32BA" source="EAID_NODE_DA93352C2D8343E5B3BF795F5F3DEE5F" target="EAID_NODE_169749CED28042D7A7A9DAC2745F9825"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_9D84BBEC04044EE5884245C0978CA4DF" source="EAID_NODE_169749CED28042D7A7A9DAC2745F9825" target="EAID_NODE_8113FA571E0741248B2176468EDD4D54"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_05CCBE2BDC5340ABA7C1924BA3CCA087" source="EAID_NODE_8113FA571E0741248B2176468EDD4D54" target="EAID_NODE_BC08DE920C3541B79EB86851C2209AAD"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_01ED545436804E87B4AEFA9BBF048CD5" source="EAID_NODE_BC08DE920C3541B79EB86851C2209AAD" target="EAID_NODE_955D3C93E21E4F33881AB9E6E5626318"/>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Activity" xmi:id="EAID_ACT_10_REPORT" name="Activity Diagram: 10. Export Laporan Eksekutif SLA &amp; Audit Trail Keamanan" visibility="public">
+          <node xmi:type="uml:InitialNode" xmi:id="EAID_NODE_71BD09C4186247A59B40F2EA4C1E7CFF" name="Start" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_546851BC4EF64A4296F694A243F6B6DD" name="Buka Menu Laporan Eksekutif &amp; Tinjau Ringkasan Performa SLA" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_902465183D03469FB8F9BC18ED7F4533" name="Pilih Periode Tanggal, Filter Pelanggan &amp; Format Berkas (.XLSX)" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_EADBAB5060C84C8BBAAC681E9273655E" name="GET /api/reports/tickets/export (Kirim Request Unduh Dokumen)" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_CB7ECCFFE8914F3D9C223DF08E78659E" name="Query Tiket, Durasi Resolusi SLA, Milestone &amp; Log Perubahan" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_156FF536321042169D8B0E298148FDFA" name="Bangun Spreadsheet Buffer Excel: Header, Formula &amp; Metrik KPI" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_53EAF4632320401298614BC67F855F41" name="Catat Aktivitas Ekspor Dokumen ke Tabel audit_logs Sistem" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_D911DFF791724FB3B2C43821ED0F0ECB" name="Terima Stream Binary &amp; Trigger Download Otomatis Browser" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_F8BD025B733740B08098F2A91CF6E639" name="File Laporan Terunduh di Komputer, Siap Dipakai Evaluasi Manajemen" visibility="public"/>
+          <node xmi:type="uml:ActivityFinalNode" xmi:id="EAID_NODE_19696B4D41EF4EA3AE69E8CADE335598" name="End" visibility="public"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_AD160E078FF148DBBF6C815FBFF28EBB" source="EAID_NODE_71BD09C4186247A59B40F2EA4C1E7CFF" target="EAID_NODE_546851BC4EF64A4296F694A243F6B6DD"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_E92A5E70E5FF4F91AA417D6A4A90A9A7" source="EAID_NODE_546851BC4EF64A4296F694A243F6B6DD" target="EAID_NODE_902465183D03469FB8F9BC18ED7F4533"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_2CF0BFB714B1400189292468AFE1595D" source="EAID_NODE_902465183D03469FB8F9BC18ED7F4533" target="EAID_NODE_EADBAB5060C84C8BBAAC681E9273655E"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_5A62E492AD164F889C9FDED0AB178410" source="EAID_NODE_EADBAB5060C84C8BBAAC681E9273655E" target="EAID_NODE_CB7ECCFFE8914F3D9C223DF08E78659E"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_5902FBB772334C64A9A20088F72D7D42" source="EAID_NODE_CB7ECCFFE8914F3D9C223DF08E78659E" target="EAID_NODE_156FF536321042169D8B0E298148FDFA"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_DF381CAA275B47E5AD8E5E7056A70196" source="EAID_NODE_156FF536321042169D8B0E298148FDFA" target="EAID_NODE_53EAF4632320401298614BC67F855F41"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_872585BA735644E494E883CE3498F0D7" source="EAID_NODE_53EAF4632320401298614BC67F855F41" target="EAID_NODE_D911DFF791724FB3B2C43821ED0F0ECB"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_52D974E63A454F0E9B0A70823AF8D347" source="EAID_NODE_D911DFF791724FB3B2C43821ED0F0ECB" target="EAID_NODE_F8BD025B733740B08098F2A91CF6E639"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_8045CEB5FC0C4D7480D1B809259C45EA" source="EAID_NODE_F8BD025B733740B08098F2A91CF6E639" target="EAID_NODE_19696B4D41EF4EA3AE69E8CADE335598"/>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Activity" xmi:id="EAID_ACT_11_TRACKING" name="Activity Diagram: 11. Monitoring Tiket Real-time via Secure Token Magic Link" visibility="public">
+          <node xmi:type="uml:InitialNode" xmi:id="EAID_NODE_01527279F78A4B17B1FB7617E4FC1C44" name="Start" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_D66CF45DC8554BF895AAD9C46116825C" name="Buka Tautan Tracking Magic Link dari Email / Chat WA" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_113E7AC40FA441908FCAB819B4EA71BB" name="Ekstrak Token Kriptografis 128-bit dari Parameter URL (/track/:token)" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_3F212BD22BED47CBB287EE0DB4086176" name="Validasi Token Anti-IDOR: SELECT * WHERE trackingToken = :tok" visibility="public"/>
+          <node xmi:type="uml:DecisionNode" xmi:id="EAID_NODE_91D75CEB1BDD4B07B1E1203C494BFC12" name="Token Valid &amp; Ditemukan?" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_300D05E46CA74176AEA2E9CB0FF5C1C2" name="Tampilkan Halaman Error: Tautan Kadaluarsa / Tidak Ditemukan" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_D13769E673E54A4396A4FC5C8A3E836D" name="Sanitasi Payload Data Publik: Tiket, Target SLA &amp; Milestones" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_D4D8334EE12C4831B85DA2E76F6F450B" name="Render Linimasa Progres, Foto Bukti &amp; Live Countdown Timer SLA" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_41734D3D76974F209CE9094804E6441E" name="Customer Memantau Status Insiden Mandiri Tanpa Perlu Login" visibility="public"/>
+          <node xmi:type="uml:ActivityFinalNode" xmi:id="EAID_NODE_477281E175AD445D83A03809A51C8F24" name="End" visibility="public"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_E60E010DA0504C048780DDEA1D6E9D16" source="EAID_NODE_01527279F78A4B17B1FB7617E4FC1C44" target="EAID_NODE_D66CF45DC8554BF895AAD9C46116825C"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_F4C550CFA0C640CCAFE62364FB711B42" source="EAID_NODE_D66CF45DC8554BF895AAD9C46116825C" target="EAID_NODE_113E7AC40FA441908FCAB819B4EA71BB"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_0ADDBDC7133E4F709330DB9BAE4250B3" source="EAID_NODE_113E7AC40FA441908FCAB819B4EA71BB" target="EAID_NODE_3F212BD22BED47CBB287EE0DB4086176"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_714E2A0A00564AA6903A582417862451" source="EAID_NODE_3F212BD22BED47CBB287EE0DB4086176" target="EAID_NODE_91D75CEB1BDD4B07B1E1203C494BFC12"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_B4C1886A71CC479389F146EF4AB669BF" source="EAID_NODE_91D75CEB1BDD4B07B1E1203C494BFC12" target="EAID_NODE_300D05E46CA74176AEA2E9CB0FF5C1C2"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_FF41259AADF243A0A2F03810976AD574" source="EAID_NODE_300D05E46CA74176AEA2E9CB0FF5C1C2" target="EAID_NODE_D13769E673E54A4396A4FC5C8A3E836D"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_033DFD8E19444C9FB69B4F1C3F8B6CD2" source="EAID_NODE_D13769E673E54A4396A4FC5C8A3E836D" target="EAID_NODE_D4D8334EE12C4831B85DA2E76F6F450B"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_7BEF8C9213BC46BD9A33368E92D311A7" source="EAID_NODE_D4D8334EE12C4831B85DA2E76F6F450B" target="EAID_NODE_41734D3D76974F209CE9094804E6441E"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_8842349A1F094251AD5E3E60F11D131E" source="EAID_NODE_41734D3D76974F209CE9094804E6441E" target="EAID_NODE_477281E175AD445D83A03809A51C8F24"/>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Activity" xmi:id="EAID_ACT_12_CONFIRM" name="Activity Diagram: 12. Verifikasi Hasil Perbaikan &amp; Konfirmasi Selesai" visibility="public">
+          <node xmi:type="uml:InitialNode" xmi:id="EAID_NODE_A0CFB13D76214A0E8EB7CE4A6835BC8F" name="Start" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_651B4E2412794148874D51A1AAED08CE" name="Buka Portal Pelacakan Mandiri &amp; Periksa Status Tiket = RESOLVED" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_EA0442C29AB441CD9DAD0ED18F74523E" name="Lakukan Pengujian Fungsi Layanan Bersama Tim Internal" visibility="public"/>
+          <node xmi:type="uml:DecisionNode" xmi:id="EAID_NODE_40142E3C60B846228454ADF398190B2A" name="Layanan Pulih Normal?" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_684D73309ACE43D0BB16FACEF3040C5B" name="Klik Tombol &#x27;Konfirmasi Selesai&#x27;: PUT /api/tickets/track/:token/confirm" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_CBB50A7F3CA04FF7ADCF31FE11A9603E" name="UPDATE tickets SET customerConfirmed=1, confirmedAt = NOW()" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_CF50464C66374EA5A766A74B393F079B" name="Catat Konfirmasi Penyelesaian di Tabel ticket_milestones" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_D7DB1CF19EF14EC2B95CAE51238D0C77" name="Tampilkan Modal Apresiasi &amp; Render Badge &#x27;Layanan Terverifikasi&#x27;" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_B3F211323EC94DE587AA3C962FE8665C" name="Klien Menerima Konfirmasi Penyelesaian Insiden IT" visibility="public"/>
+          <node xmi:type="uml:ActivityFinalNode" xmi:id="EAID_NODE_2909604435CF4CAD837C11E49960E168" name="End" visibility="public"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_38105742D9E241DA9763D6119FB15BFA" source="EAID_NODE_A0CFB13D76214A0E8EB7CE4A6835BC8F" target="EAID_NODE_651B4E2412794148874D51A1AAED08CE"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_EA275D0478104BDA98ACF84B3E247960" source="EAID_NODE_651B4E2412794148874D51A1AAED08CE" target="EAID_NODE_EA0442C29AB441CD9DAD0ED18F74523E"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_54500AE495D3446991650025E4FD1D3E" source="EAID_NODE_EA0442C29AB441CD9DAD0ED18F74523E" target="EAID_NODE_40142E3C60B846228454ADF398190B2A"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_7DE4676593AB476D8A9BB277B40783CA" source="EAID_NODE_40142E3C60B846228454ADF398190B2A" target="EAID_NODE_684D73309ACE43D0BB16FACEF3040C5B"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_DEDBC5A967004D679FDFCAE9257474B7" source="EAID_NODE_684D73309ACE43D0BB16FACEF3040C5B" target="EAID_NODE_CBB50A7F3CA04FF7ADCF31FE11A9603E"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_F072C2604898482AAA133A90E80465D9" source="EAID_NODE_CBB50A7F3CA04FF7ADCF31FE11A9603E" target="EAID_NODE_CF50464C66374EA5A766A74B393F079B"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_CCD261FB555145419236F2886E8FEDF1" source="EAID_NODE_CF50464C66374EA5A766A74B393F079B" target="EAID_NODE_D7DB1CF19EF14EC2B95CAE51238D0C77"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_9524CD93A4DF4F03A421A10C0F9E4CE9" source="EAID_NODE_D7DB1CF19EF14EC2B95CAE51238D0C77" target="EAID_NODE_B3F211323EC94DE587AA3C962FE8665C"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_014A5BFCBF524243A68F389A0B656619" source="EAID_NODE_B3F211323EC94DE587AA3C962FE8665C" target="EAID_NODE_2909604435CF4CAD837C11E49960E168"/>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Activity" xmi:id="EAID_ACT_13_MILESTONE" name="Activity Diagram: 13. Update Milestone Penanganan dengan Progress % &amp; Bukti Foto" visibility="public">
+          <node xmi:type="uml:InitialNode" xmi:id="EAID_NODE_14AB48D780B24101AF8F4363AD2BC14F" name="Start" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_FEB46ED6E5244264A2530F8D9477D4ED" name="Buka Halaman Detail Tiket &amp; Pilih Tambah Milestone" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_49F9E86D27614E9BBEA51ACE3F9ED8F4" name="Input Persentase Progres (0-100%), Catatan &amp; Pilih Foto Bukti" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_5675A5D032094195853D951E7FDD9BDE" name="Kompresi Foto Otomatis di Browser (&amp;lt;400KB Canvas API)" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_0FBCA6E3B48146DCA0F7D7D141619301" name="POST /api/tickets/:id/milestones (Kirim Multipart FormData)" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_2BA3F30224B548E1A6747F47A875E0F2" name="Simpan Berkas Gambar ke Disk Fisik Storage Server (Multer)" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_1BCCD848425A4FD28E4EA69D41CF3B1D" name="INSERT INTO ticket_milestones (progressPercent, notes, proofFile)" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_EAADF5186E7342D4AEB9F26FA6A620EC" name="Update Bar Progres Milestone &amp; Render Foto Bukti Baru di Linimasa" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_2305503826F44F40958AA31B26A0902C" name="Milestone Tersimpan &amp; Siap Ditinjau Admin dan Pelanggan" visibility="public"/>
+          <node xmi:type="uml:ActivityFinalNode" xmi:id="EAID_NODE_4FC861DD08B047A1B3A04E92A37815A2" name="End" visibility="public"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_0AEDF842910F4FC9A3AFF756B75BB8D9" source="EAID_NODE_14AB48D780B24101AF8F4363AD2BC14F" target="EAID_NODE_FEB46ED6E5244264A2530F8D9477D4ED"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_1D07DA4AD12A41A0AE457C1467AFD734" source="EAID_NODE_FEB46ED6E5244264A2530F8D9477D4ED" target="EAID_NODE_49F9E86D27614E9BBEA51ACE3F9ED8F4"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_50BB1F2D4AF6424FAFCC26D0652875F7" source="EAID_NODE_49F9E86D27614E9BBEA51ACE3F9ED8F4" target="EAID_NODE_5675A5D032094195853D951E7FDD9BDE"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_C7460AE29A69496595B482B9EC589D38" source="EAID_NODE_5675A5D032094195853D951E7FDD9BDE" target="EAID_NODE_0FBCA6E3B48146DCA0F7D7D141619301"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_05728E3A672C493EBE8A4946DBFBB013" source="EAID_NODE_0FBCA6E3B48146DCA0F7D7D141619301" target="EAID_NODE_2BA3F30224B548E1A6747F47A875E0F2"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_ABD44AF4F142462DB39882A157EAAAC7" source="EAID_NODE_2BA3F30224B548E1A6747F47A875E0F2" target="EAID_NODE_1BCCD848425A4FD28E4EA69D41CF3B1D"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_9063B12934D74A0B8472DE17490F4871" source="EAID_NODE_1BCCD848425A4FD28E4EA69D41CF3B1D" target="EAID_NODE_EAADF5186E7342D4AEB9F26FA6A620EC"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_CA2846704C85431C85F6DBDE3CC62776" source="EAID_NODE_EAADF5186E7342D4AEB9F26FA6A620EC" target="EAID_NODE_2305503826F44F40958AA31B26A0902C"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_894070443854481F879E189C0541590B" source="EAID_NODE_2305503826F44F40958AA31B26A0902C" target="EAID_NODE_4FC861DD08B047A1B3A04E92A37815A2"/>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Activity" xmi:id="EAID_ACT_14_PAUSE_RESUME" name="Activity Diagram: 14. Manajemen Pause &amp; Resume SLA Timer (Kendala Eksternal)" visibility="public">
+          <node xmi:type="uml:InitialNode" xmi:id="EAID_NODE_EC5745350F3A4C6EA27B563A4393D8AC" name="Start" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_E7F5CBBAF0BF4A02A5A9CB2D68B4ADDF" name="Menemukan Kendala di Luar Kendali (Part Indent / Menunggu Klien)" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_C70E6B5094A74DFE82CA1BD3358A5B37" name="Klik Tombol &#x27;Pause SLA&#x27; &amp; Pilih Alasan Hold yang Valid" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_70584B0F5BEB4690A1276B91423258DA" name="POST /api/tickets/:id/pause-sla (Kirim Permintaan Pembekuan)" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_E2FA5A7010924FC9827098CB01BF70B5" name="UPDATE tickets SET isPaused=1 &amp; Catat Timestamp di sla_hold_logs" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_22F81F47EB924AC4ADE1BEA646C0B1BF" name="Render Badge &#x27;SLA PAUSED&#x27; Kuning &amp; Hentikan Countdown Timer" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_3EB9E21EB71B435DBD7EF7F7A7911EAD" name="Tunggu Kendala Eksternal Teratasi &amp; Part Selesai Tiba" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_849EDB4951EF492CA2258D6D33A874EF" name="Klik Tombol &#x27;Resume SLA&#x27; untuk Melanjutkan Pengerjaan" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_FF5E6B4883CD4B4AB62E09FDA5F8B919" name="POST /api/tickets/:id/resume-sla (Kirim Pemulihan Timer)" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_B85E17DB9BC34BB09DDDDCCAA32CA13A" name="Hitung Durasi Terjeda &amp; UPDATE totalPausedDurationSec, isPaused=0" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_641C9AF0208C48F78DDDB9818E168BA5" name="Aktifkan Kembali Countdown Timer &amp; Status IN_PROGRESS Normal" visibility="public"/>
+          <node xmi:type="uml:ActivityFinalNode" xmi:id="EAID_NODE_ADAA200DB7D24C8D9D443E7A2840B731" name="End" visibility="public"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_AA139816D5C7458684E89CB7FADBAB64" source="EAID_NODE_EC5745350F3A4C6EA27B563A4393D8AC" target="EAID_NODE_E7F5CBBAF0BF4A02A5A9CB2D68B4ADDF"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_EDD77CC717E5440B91D639C820BB7F3B" source="EAID_NODE_E7F5CBBAF0BF4A02A5A9CB2D68B4ADDF" target="EAID_NODE_C70E6B5094A74DFE82CA1BD3358A5B37"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_92C5061926FE427C8E00C31F83632E5C" source="EAID_NODE_C70E6B5094A74DFE82CA1BD3358A5B37" target="EAID_NODE_70584B0F5BEB4690A1276B91423258DA"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_36A3AD987F014C9AB8F016DE58921486" source="EAID_NODE_70584B0F5BEB4690A1276B91423258DA" target="EAID_NODE_E2FA5A7010924FC9827098CB01BF70B5"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_E584CC6494A843B991646AB40725A762" source="EAID_NODE_E2FA5A7010924FC9827098CB01BF70B5" target="EAID_NODE_22F81F47EB924AC4ADE1BEA646C0B1BF"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_77DB9297E9D24288A9841AF505C5961C" source="EAID_NODE_22F81F47EB924AC4ADE1BEA646C0B1BF" target="EAID_NODE_3EB9E21EB71B435DBD7EF7F7A7911EAD"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_968BD98456DF46F2813876D3321460B4" source="EAID_NODE_3EB9E21EB71B435DBD7EF7F7A7911EAD" target="EAID_NODE_849EDB4951EF492CA2258D6D33A874EF"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_84C37CF44E53426CB8CA3F85F984ABBC" source="EAID_NODE_849EDB4951EF492CA2258D6D33A874EF" target="EAID_NODE_FF5E6B4883CD4B4AB62E09FDA5F8B919"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_8F9C9437EF71421484345F745A559BF0" source="EAID_NODE_FF5E6B4883CD4B4AB62E09FDA5F8B919" target="EAID_NODE_B85E17DB9BC34BB09DDDDCCAA32CA13A"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_0B0AC152700547F3A9807373A5601249" source="EAID_NODE_B85E17DB9BC34BB09DDDDCCAA32CA13A" target="EAID_NODE_641C9AF0208C48F78DDDB9818E168BA5"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_9F63C641D61949768A53B23AE1DA7619" source="EAID_NODE_641C9AF0208C48F78DDDB9818E168BA5" target="EAID_NODE_ADAA200DB7D24C8D9D443E7A2840B731"/>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Activity" xmi:id="EAID_ACT_15_KB" name="Activity Diagram: 15. Akses &amp; Pengelolaan SOP Knowledge Base Runbook" visibility="public">
+          <node xmi:type="uml:InitialNode" xmi:id="EAID_NODE_BF15384B1FD64C34A969B010B7D9B8C6" name="Start" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_7759239AC11448FCBA76210A5B1995B8" name="Buka Menu Pustaka Knowledge Base &amp; Masukkan Kata Kunci Gangguan" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_391B69101D3A4AF69480C023A7E32FC2" name="GET /api/knowledge-base?search=... (Request Pencarian Solusi)" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_FCB2D4A9BDFC45F088522BB4E79BEADF" name="Query Tabel knowledge_base (Fulltext Search Judul &amp; Root Cause)" visibility="public"/>
+          <node xmi:type="uml:DecisionNode" xmi:id="EAID_NODE_F8528283B7D940C7901742DD2D5B0829" name="Artikel SOP Ditemukan?" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_5C98EAB9CE71422EB513767E8E75CC28" name="Terapkan Prosedur Runbook untuk Mempercepat Troubleshooting" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_98A8EE0880C645598A05A5D940C0CDC6" name="Buka Form Publikasi SOP Baru: Input Judul, Gejala &amp; Dokumen" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_54568908E2F74D6098F19AED543B0E7A" name="Kirim Form: POST /api/knowledge-base (Simpan Record &amp; Berkas)" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_CF2F040376854D3BBB96DAFC72977606" name="SOP Baru Berhasil Dipublikasikan &amp; Siap Jadi Referensi Tim" visibility="public"/>
+          <node xmi:type="uml:ActivityFinalNode" xmi:id="EAID_NODE_EA67C6C2090F40DA95A613AEDDB08010" name="End" visibility="public"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_6A85BE3770A04FA6B898B45D6754EB26" source="EAID_NODE_BF15384B1FD64C34A969B010B7D9B8C6" target="EAID_NODE_7759239AC11448FCBA76210A5B1995B8"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_FD721455F0A64A98BB20EB98775A04E4" source="EAID_NODE_7759239AC11448FCBA76210A5B1995B8" target="EAID_NODE_391B69101D3A4AF69480C023A7E32FC2"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_6FB5A308F9B842B48F522F73AD6E5E50" source="EAID_NODE_391B69101D3A4AF69480C023A7E32FC2" target="EAID_NODE_FCB2D4A9BDFC45F088522BB4E79BEADF"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_103F790F1F414093A3AAC48DC9870779" source="EAID_NODE_FCB2D4A9BDFC45F088522BB4E79BEADF" target="EAID_NODE_F8528283B7D940C7901742DD2D5B0829"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_EA640E0D42D745EA87B46AED93A49EBB" source="EAID_NODE_F8528283B7D940C7901742DD2D5B0829" target="EAID_NODE_5C98EAB9CE71422EB513767E8E75CC28"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_E62C5CD1CD98430DAEBE232FCA55BD41" source="EAID_NODE_5C98EAB9CE71422EB513767E8E75CC28" target="EAID_NODE_98A8EE0880C645598A05A5D940C0CDC6"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_C7F18FB1AC064570B9C9888FCE5D20FC" source="EAID_NODE_98A8EE0880C645598A05A5D940C0CDC6" target="EAID_NODE_54568908E2F74D6098F19AED543B0E7A"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_0FD662D2E0B84280BE313F4A9E70CFC4" source="EAID_NODE_54568908E2F74D6098F19AED543B0E7A" target="EAID_NODE_CF2F040376854D3BBB96DAFC72977606"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_16BC9D2C0E9240F3AE6D0C2209081196" source="EAID_NODE_CF2F040376854D3BBB96DAFC72977606" target="EAID_NODE_EA67C6C2090F40DA95A613AEDDB08010"/>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Activity" xmi:id="EAID_ACT_16_RESOLVE" name="Activity Diagram: 16. Penyelesaian Tiket (RCA &amp; Solusi Permanen)" visibility="public">
+          <node xmi:type="uml:InitialNode" xmi:id="EAID_NODE_0C8560C1FC304FCD95F338E90F686A6C" name="Start" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_665D2AFB9F8946C0A682AF4969A6B177" name="Selesaikan Pekerjaan Lapangan &amp; Buka Form Resolusi Insiden" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_A5D6B73D524A4C12B2AB945A5BAB1F4B" name="Input Root Cause Analysis (RCA), Solusi Permanen &amp; Preventif" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_D0CC4E0052A74CAD9C7E805C46BBD61B" name="PUT /api/tickets/:id/resolve (Validasi &amp; Kirim Resolusi)" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_15780B1268CE462F8B4FCCE44E6B9A88" name="Kunci Durasi Waktu Resolusi SLA &amp; Hitung Selisih Kepatuhan" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_1538C3EC6E554A26AA9366F16E862EC0" name="UPDATE tickets SET status = &#x27;RESOLVED&#x27;, resolvedAt = NOW()" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_77E05C23FF2845ECBF64A6708EE5DFFE" name="Trigger Event Notifikasi Tiket Selesai ke Email Klien Pelapor" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_905E92E82757410A94AFFECF90D7AD62" name="Render Badge Status RESOLVED &amp; Notifikasi SLA Achieved" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_9BEDAF88E90E4E8AA2E382023D95E932" name="Tiket Teratasi &amp; Menunggu Verifikasi Akhir Closing Admin" visibility="public"/>
+          <node xmi:type="uml:ActivityFinalNode" xmi:id="EAID_NODE_23BEDF94142E43E38FEB138A8E8D412C" name="End" visibility="public"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_30595B08138940E88559E6A8F9353AB4" source="EAID_NODE_0C8560C1FC304FCD95F338E90F686A6C" target="EAID_NODE_665D2AFB9F8946C0A682AF4969A6B177"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_738B5B590CCF4A8E96994A76AE1E8C1E" source="EAID_NODE_665D2AFB9F8946C0A682AF4969A6B177" target="EAID_NODE_A5D6B73D524A4C12B2AB945A5BAB1F4B"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_2AF02CAA105C4578ACFE9DBF920ABDD6" source="EAID_NODE_A5D6B73D524A4C12B2AB945A5BAB1F4B" target="EAID_NODE_D0CC4E0052A74CAD9C7E805C46BBD61B"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_448A9766328B4E22A0FC7D24750A21E0" source="EAID_NODE_D0CC4E0052A74CAD9C7E805C46BBD61B" target="EAID_NODE_15780B1268CE462F8B4FCCE44E6B9A88"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_DD3759440FF042BABAF1AD437D79E142" source="EAID_NODE_15780B1268CE462F8B4FCCE44E6B9A88" target="EAID_NODE_1538C3EC6E554A26AA9366F16E862EC0"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_031BF3FD6DCA4C148FC68DB8E425A4B5" source="EAID_NODE_1538C3EC6E554A26AA9366F16E862EC0" target="EAID_NODE_77E05C23FF2845ECBF64A6708EE5DFFE"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_DA0C3726EAAF4447879A1D1C1C74B55E" source="EAID_NODE_77E05C23FF2845ECBF64A6708EE5DFFE" target="EAID_NODE_905E92E82757410A94AFFECF90D7AD62"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_6A2EBE37CA994099AEBBA058E26BD027" source="EAID_NODE_905E92E82757410A94AFFECF90D7AD62" target="EAID_NODE_9BEDAF88E90E4E8AA2E382023D95E932"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_656657965A4D467781C17DCCE051C4C0" source="EAID_NODE_9BEDAF88E90E4E8AA2E382023D95E932" target="EAID_NODE_23BEDF94142E43E38FEB138A8E8D412C"/>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Activity" xmi:id="EAID_ACT_17_EMAIL_NOTIF" name="Activity Diagram: 17. Pengiriman Notifikasi Email Insiden &amp; Peringatan SLA" visibility="public">
+          <node xmi:type="uml:InitialNode" xmi:id="EAID_NODE_1C06A9E48477463FAB7EEA62EDD5DD2C" name="Start" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_7FF31B5782654E8A80C5C0B890B2227B" name="Event Terpicu: Tiket Baru Terbit / SLA Near-Breach / Tiket Resolved" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_61D0C7676E834268B57D8FE29B7028C4" name="Evaluasi Konfigurasi Toggle Email (sendEmailNotification == true)" visibility="public"/>
+          <node xmi:type="uml:DecisionNode" xmi:id="EAID_NODE_849ECE50C54A4B1EAA2C3226C1BBD943" name="Toggle Email Aktif?" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_BCD003C31BBD43F294A354EBD6864C4D" name="Abaikan Pengiriman Email &amp; Lanjutkan Siklus Sistem" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_DA4D3560DF894C599ECD46FF8C62FC03" name="Susun Template Email Responsif HTML &amp; Tautkan Magic Link" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_276796C2F6744476BCCA89788A41E31F" name="Panggil Method transporter.sendMail via Port 587/465 TLS" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_4E9C810115F34A2AA8C636773636EF8F" name="Terima Payload SMTP &amp; Eksekusi TCP Handshake TLS" visibility="public"/>
+          <node xmi:type="uml:DecisionNode" xmi:id="EAID_NODE_053A41032210446D830CCE266C27C088" name="Handshake SMTP Berhasil (250 OK)?" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_CCF5E7E6988A4D0ABB6287498B4FA539" name="Catat Kegagalan di Log Sistem Tanpa Membatalkan Tiket" visibility="public"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="EAID_NODE_D0E24968170A4D23ACE37C3CCADC6614" name="Email Notifikasi Berhasil Masuk ke Inbox Pelanggan" visibility="public"/>
+          <node xmi:type="uml:ActivityFinalNode" xmi:id="EAID_NODE_3B2FC8810BDF448398822386AB4B2C78" name="End" visibility="public"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_0B7166D4408445C2A673998AF72144A3" source="EAID_NODE_1C06A9E48477463FAB7EEA62EDD5DD2C" target="EAID_NODE_7FF31B5782654E8A80C5C0B890B2227B"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_50A939504D484AA686155A266CE7F3A8" source="EAID_NODE_7FF31B5782654E8A80C5C0B890B2227B" target="EAID_NODE_61D0C7676E834268B57D8FE29B7028C4"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_4240DAEBABA64016BD6314008A1361F0" source="EAID_NODE_61D0C7676E834268B57D8FE29B7028C4" target="EAID_NODE_849ECE50C54A4B1EAA2C3226C1BBD943"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_60F0C8425E9E414B8DC5AD1FDBC1FD63" source="EAID_NODE_849ECE50C54A4B1EAA2C3226C1BBD943" target="EAID_NODE_BCD003C31BBD43F294A354EBD6864C4D"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_971F8D09E3104A8B817351C37EFFB414" source="EAID_NODE_BCD003C31BBD43F294A354EBD6864C4D" target="EAID_NODE_DA4D3560DF894C599ECD46FF8C62FC03"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_F7DC3885A7C94500A812C95D7BF26B12" source="EAID_NODE_DA4D3560DF894C599ECD46FF8C62FC03" target="EAID_NODE_276796C2F6744476BCCA89788A41E31F"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_F00817F5047E478FB4A1D4C056C63BDE" source="EAID_NODE_276796C2F6744476BCCA89788A41E31F" target="EAID_NODE_4E9C810115F34A2AA8C636773636EF8F"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_09188D20BD314B8CBC4B47D663ED83E4" source="EAID_NODE_4E9C810115F34A2AA8C636773636EF8F" target="EAID_NODE_053A41032210446D830CCE266C27C088"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_26FA36599CAE4C80AE7EF9710641F1CE" source="EAID_NODE_053A41032210446D830CCE266C27C088" target="EAID_NODE_CCF5E7E6988A4D0ABB6287498B4FA539"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_9F18FED663BA40C2AEE722623691D395" source="EAID_NODE_CCF5E7E6988A4D0ABB6287498B4FA539" target="EAID_NODE_D0E24968170A4D23ACE37C3CCADC6614"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_EDGE_0AC8A6A5005C45E9803029AB9D42F78C" source="EAID_NODE_D0E24968170A4D23ACE37C3CCADC6614" target="EAID_NODE_3B2FC8810BDF448398822386AB4B2C78"/>
+        </packagedElement>
+      </packagedElement>
+      <!-- ================= 03. SEQUENCE MODEL ================= -->
+      <packagedElement xmi:type="uml:Package" xmi:id="EAID_PKG_03_SEQUENCE" name="03. Sequence Model" visibility="public">
+        <packagedElement xmi:type="uml:Interaction" xmi:id="EAID_SEQ_01_LOGIN" name="Sequence Diagram: 01. Login &amp; Autentikasi RBAC" visibility="public">
+          <lifeline xmi:type="uml:Lifeline" xmi:id="EAID_LL_236A7A6859AF4BC4B418845D30302B58" name="User (Admin / Eng)" visibility="public"/>
+          <lifeline xmi:type="uml:Lifeline" xmi:id="EAID_LL_E2BFCB48A51A473F83C116382268D485" name=":LoginView (Vue 3)" visibility="public"/>
+          <lifeline xmi:type="uml:Lifeline" xmi:id="EAID_LL_CEE236FB68424353A2B512EACF205966" name=":AuthController" visibility="public"/>
+          <lifeline xmi:type="uml:Lifeline" xmi:id="EAID_LL_C22C4AD1506C49ECB0FAC886469A0953" name=":AuthService" visibility="public"/>
+          <lifeline xmi:type="uml:Lifeline" xmi:id="EAID_LL_E00661C46D46444CAB1CE7269A5CD2DD" name=":Database (MySQL)" visibility="public"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_F23313651B544934BA33F5E7B8FFC3C8" name="1: Input email &amp; password" sendEvent="EAID_LL_236A7A6859AF4BC4B418845D30302B58" receiveEvent="EAID_LL_E2BFCB48A51A473F83C116382268D485"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_C38329AAB2BD4CDF86D55BB2AA170D68" name="2: POST /api/auth/login" sendEvent="EAID_LL_E2BFCB48A51A473F83C116382268D485" receiveEvent="EAID_LL_CEE236FB68424353A2B512EACF205966"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_7F504BC4D6754725A04CEFEC4DB137FC" name="3: authenticateUser(email, pass)" sendEvent="EAID_LL_CEE236FB68424353A2B512EACF205966" receiveEvent="EAID_LL_C22C4AD1506C49ECB0FAC886469A0953"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_C52CA16DA4C246E3A67722CB65D4CCB4" name="4: SELECT * FROM users WHERE email = :email" sendEvent="EAID_LL_C22C4AD1506C49ECB0FAC886469A0953" receiveEvent="EAID_LL_E00661C46D46444CAB1CE7269A5CD2DD"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_BA1BE5CFE23D4B9EA5C3377FB881E79D" name="5: Return userRecord (passwordHash, role)" sendEvent="EAID_LL_E00661C46D46444CAB1CE7269A5CD2DD" receiveEvent="EAID_LL_C22C4AD1506C49ECB0FAC886469A0953"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_5C9EFCA216354300B0C7615A277E64ED" name="6: bcrypt.compare() &amp; jwt.sign()" sendEvent="EAID_LL_C22C4AD1506C49ECB0FAC886469A0953" receiveEvent="EAID_LL_C22C4AD1506C49ECB0FAC886469A0953"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_F578FD2FF91F4877A045F3DE612C21A1" name="7: HTTP 200 OK { token, role, user }" sendEvent="EAID_LL_CEE236FB68424353A2B512EACF205966" receiveEvent="EAID_LL_E2BFCB48A51A473F83C116382268D485"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_EDE5C7F559B84F999489FB73085D2196" name="8: Render Dashboard Sesuai Role RBAC" sendEvent="EAID_LL_E2BFCB48A51A473F83C116382268D485" receiveEvent="EAID_LL_236A7A6859AF4BC4B418845D30302B58"/>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Interaction" xmi:id="EAID_SEQ_02_USER" name="Sequence Diagram: 02. Kelola Pengguna &amp; Hak Akses (Staff Users)" visibility="public">
+          <lifeline xmi:type="uml:Lifeline" xmi:id="EAID_LL_3B9604477339490D9EEACB185A0A9240" name="Admin Helpdesk" visibility="public"/>
+          <lifeline xmi:type="uml:Lifeline" xmi:id="EAID_LL_7A3DED7E72EB46D0BAE53A9E1E845457" name=":UsersManagementView" visibility="public"/>
+          <lifeline xmi:type="uml:Lifeline" xmi:id="EAID_LL_2D64C7266DA2464EA4BB841B49852B31" name=":UserController" visibility="public"/>
+          <lifeline xmi:type="uml:Lifeline" xmi:id="EAID_LL_6E86015821EA48FA8DE10047A7783245" name=":BcryptService" visibility="public"/>
+          <lifeline xmi:type="uml:Lifeline" xmi:id="EAID_LL_523FF0F3F5A24D98884480C9C35A0ED4" name=":Database (MySQL)" visibility="public"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_647FDC79CC9845259F0916332A45FCB3" name="1: Isi form pengguna &amp; tentukan Role" sendEvent="EAID_LL_3B9604477339490D9EEACB185A0A9240" receiveEvent="EAID_LL_7A3DED7E72EB46D0BAE53A9E1E845457"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_FB562444C91B469498B89D3408848555" name="2: POST /api/users" sendEvent="EAID_LL_7A3DED7E72EB46D0BAE53A9E1E845457" receiveEvent="EAID_LL_2D64C7266DA2464EA4BB841B49852B31"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_FD7DAB114D7246E5B747D531D21B691D" name="3: findUnique({ where: { email } })" sendEvent="EAID_LL_2D64C7266DA2464EA4BB841B49852B31" receiveEvent="EAID_LL_523FF0F3F5A24D98884480C9C35A0ED4"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_58C34DBD6CA54595AB2383B96627B23B" name="4: Return null (Email Unik)" sendEvent="EAID_LL_523FF0F3F5A24D98884480C9C35A0ED4" receiveEvent="EAID_LL_2D64C7266DA2464EA4BB841B49852B31"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_CFD6151B94424D1CAC2C8474755C81F2" name="5: hashPassword(rawPassword, salt=10)" sendEvent="EAID_LL_2D64C7266DA2464EA4BB841B49852B31" receiveEvent="EAID_LL_6E86015821EA48FA8DE10047A7783245"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_EDCE041AAC4E4B0495313270123C8B72" name="6: Return hashedPassword ($2a$10$...)" sendEvent="EAID_LL_6E86015821EA48FA8DE10047A7783245" receiveEvent="EAID_LL_2D64C7266DA2464EA4BB841B49852B31"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_7A3382F738B84A17ABC03C08BDF40BB8" name="7: INSERT INTO users" sendEvent="EAID_LL_2D64C7266DA2464EA4BB841B49852B31" receiveEvent="EAID_LL_523FF0F3F5A24D98884480C9C35A0ED4"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_FE16400E86454BC087225FA8BD45E433" name="8: HTTP 201 Created { success: true, user }" sendEvent="EAID_LL_2D64C7266DA2464EA4BB841B49852B31" receiveEvent="EAID_LL_7A3DED7E72EB46D0BAE53A9E1E845457"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_C03531E6CF2A4AD6956AE0F20FE44433" name="9: Tampilkan Toast Sukses &amp; Refresh Tabel" sendEvent="EAID_LL_7A3DED7E72EB46D0BAE53A9E1E845457" receiveEvent="EAID_LL_3B9604477339490D9EEACB185A0A9240"/>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Interaction" xmi:id="EAID_SEQ_03_CUSTOMER" name="Sequence Diagram: 03. Kelola Data Pelanggan &amp; Kontak PIC Perusahaan" visibility="public">
+          <lifeline xmi:type="uml:Lifeline" xmi:id="EAID_LL_94BA735F1C394970B623C1094FE3521B" name="Admin Helpdesk" visibility="public"/>
+          <lifeline xmi:type="uml:Lifeline" xmi:id="EAID_LL_3F0FFA7AF4C448E5B55DDD1E232CE542" name=":CustomersView" visibility="public"/>
+          <lifeline xmi:type="uml:Lifeline" xmi:id="EAID_LL_D6B2DC5F3162442890D6FB84CD6BEE87" name=":CustomerController" visibility="public"/>
+          <lifeline xmi:type="uml:Lifeline" xmi:id="EAID_LL_3D7802AE7117409D9AE9467C0881F9A7" name=":CustomerService" visibility="public"/>
+          <lifeline xmi:type="uml:Lifeline" xmi:id="EAID_LL_9A10B777C20A481B96FAD6BCF95046E5" name=":Database (MySQL)" visibility="public"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_03D279882FB5417FA8883FABD9BF438B" name="1: Isi profil perusahaan klien &amp; kontak PIC" sendEvent="EAID_LL_94BA735F1C394970B623C1094FE3521B" receiveEvent="EAID_LL_3F0FFA7AF4C448E5B55DDD1E232CE542"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_F0FE5BDE489545F7A4CCE14072BD355A" name="2: POST /api/customers { name, address, slaTier, pics }" sendEvent="EAID_LL_3F0FFA7AF4C448E5B55DDD1E232CE542" receiveEvent="EAID_LL_D6B2DC5F3162442890D6FB84CD6BEE87"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_A9E0D1DB9F56450086014669BF7912B7" name="3: createCustomerWithPics(payload)" sendEvent="EAID_LL_D6B2DC5F3162442890D6FB84CD6BEE87" receiveEvent="EAID_LL_3D7802AE7117409D9AE9467C0881F9A7"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_E7A0E4872ED44AC7A97FC29AEF6941B8" name="4: INSERT INTO customers" sendEvent="EAID_LL_3D7802AE7117409D9AE9467C0881F9A7" receiveEvent="EAID_LL_9A10B777C20A481B96FAD6BCF95046E5"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_9386EA0F11CA47F18F5E44D09AECEEE8" name="5: INSERT INTO customer_pics (1:N)" sendEvent="EAID_LL_3D7802AE7117409D9AE9467C0881F9A7" receiveEvent="EAID_LL_9A10B777C20A481B96FAD6BCF95046E5"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_583DB1853E914685AC19C81B76D2231F" name="6: Return full customer entity with PIC relations" sendEvent="EAID_LL_3D7802AE7117409D9AE9467C0881F9A7" receiveEvent="EAID_LL_D6B2DC5F3162442890D6FB84CD6BEE87"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_7027A0E786C64333A72A7D336B1E65FD" name="7: HTTP 201 Created { customer, pics }" sendEvent="EAID_LL_D6B2DC5F3162442890D6FB84CD6BEE87" receiveEvent="EAID_LL_3F0FFA7AF4C448E5B55DDD1E232CE542"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_B9385BF536A842ECBA4F651BA5F3EE0E" name="8: Tampilkan Toast Sukses &amp; Render Profil Mitra" sendEvent="EAID_LL_3F0FFA7AF4C448E5B55DDD1E232CE542" receiveEvent="EAID_LL_94BA735F1C394970B623C1094FE3521B"/>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Interaction" xmi:id="EAID_SEQ_04_SLA_POLICY" name="Sequence Diagram: 04. Kelola Kebijakan &amp; Matriks SLA (8x5 Gold / 24x7 Platinum)" visibility="public">
+          <lifeline xmi:type="uml:Lifeline" xmi:id="EAID_LL_DADDE86DBF3F425AB776FF53FCD21383" name="Admin Helpdesk" visibility="public"/>
+          <lifeline xmi:type="uml:Lifeline" xmi:id="EAID_LL_E0AACF88F07042E3A90B895B84AEF1D7" name=":SlaPolicyView" visibility="public"/>
+          <lifeline xmi:type="uml:Lifeline" xmi:id="EAID_LL_073ADB87C29E423680D823CDB0E01A01" name=":SlaController" visibility="public"/>
+          <lifeline xmi:type="uml:Lifeline" xmi:id="EAID_LL_74845460B83040339664C2E5ECDA67F6" name=":SlaService" visibility="public"/>
+          <lifeline xmi:type="uml:Lifeline" xmi:id="EAID_LL_EB76D4A06A2244C29632B75F594DB34F" name=":Database (MySQL)" visibility="public"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_C6025BBBBEF04DACBAAAF38981CCCCD5" name="1: Pilih SLA Tier &amp; tentukan batas target respon/resolusi" sendEvent="EAID_LL_DADDE86DBF3F425AB776FF53FCD21383" receiveEvent="EAID_LL_E0AACF88F07042E3A90B895B84AEF1D7"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_7A79E98FDE0F48C7A0122B6155D90E9B" name="2: PUT /api/sla-policies/:tierId { limits }" sendEvent="EAID_LL_E0AACF88F07042E3A90B895B84AEF1D7" receiveEvent="EAID_LL_073ADB87C29E423680D823CDB0E01A01"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_11922B5345C94890BC8CE61AEC84D7CA" name="3: updatePolicyMatrix(tierId, limits)" sendEvent="EAID_LL_073ADB87C29E423680D823CDB0E01A01" receiveEvent="EAID_LL_74845460B83040339664C2E5ECDA67F6"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_8ACC906EF36F474BAD7753349CC815A5" name="4: UPDATE sla_policies SET responseHours, resolutionHours" sendEvent="EAID_LL_74845460B83040339664C2E5ECDA67F6" receiveEvent="EAID_LL_EB76D4A06A2244C29632B75F594DB34F"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_B471EE770453406AB23628ACB8F9B9A5" name="5: INSERT INTO audit_logs (&#x27;SLA_POLICY_UPDATED&#x27;)" sendEvent="EAID_LL_74845460B83040339664C2E5ECDA67F6" receiveEvent="EAID_LL_EB76D4A06A2244C29632B75F594DB34F"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_3EAEC8A24D334FAA9B6EB396B7776BAA" name="6: HTTP 200 OK { policy: updatedPolicyRecord }" sendEvent="EAID_LL_073ADB87C29E423680D823CDB0E01A01" receiveEvent="EAID_LL_E0AACF88F07042E3A90B895B84AEF1D7"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_AF769506C73D442FB456573E2173437E" name="7: Render Matriks SLA Aktif &amp; Toast Disimpan" sendEvent="EAID_LL_E0AACF88F07042E3A90B895B84AEF1D7" receiveEvent="EAID_LL_DADDE86DBF3F425AB776FF53FCD21383"/>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Interaction" xmi:id="EAID_SEQ_05_CREATE_TICKET" name="Sequence Diagram: 05. Pembuatan Tiket Insiden Baru &amp; Auto Kalkulasi Tenggat SLA" visibility="public">
+          <lifeline xmi:type="uml:Lifeline" xmi:id="EAID_LL_929559E52606408898FD83C9D7777509" name="Admin Helpdesk" visibility="public"/>
+          <lifeline xmi:type="uml:Lifeline" xmi:id="EAID_LL_DACD96847B3B4797A8E1B3406746EFA8" name=":CreateTicketView" visibility="public"/>
+          <lifeline xmi:type="uml:Lifeline" xmi:id="EAID_LL_742F70BBF68F4D87823EFE959E55521D" name=":TicketController" visibility="public"/>
+          <lifeline xmi:type="uml:Lifeline" xmi:id="EAID_LL_98299D444B244360A393F66466A761B5" name=":SlaCalculator" visibility="public"/>
+          <lifeline xmi:type="uml:Lifeline" xmi:id="EAID_LL_2542705467584BE2B9CA6A1A6D6FABE6" name=":Database (MySQL)" visibility="public"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_8C2D4BDDBF75469EAB471F17F2660151" name="1: Input insiden, pilih customer, severity &amp; deskripsi" sendEvent="EAID_LL_929559E52606408898FD83C9D7777509" receiveEvent="EAID_LL_DACD96847B3B4797A8E1B3406746EFA8"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_51A753BAD6524AEBAC935C1B096EF577" name="2: POST /api/tickets { customerId, severity, title }" sendEvent="EAID_LL_DACD96847B3B4797A8E1B3406746EFA8" receiveEvent="EAID_LL_742F70BBF68F4D87823EFE959E55521D"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_04FB9E695FD14199A5597612605405ED" name="3: SELECT quotaRemaining, slaTier FROM customers" sendEvent="EAID_LL_742F70BBF68F4D87823EFE959E55521D" receiveEvent="EAID_LL_2542705467584BE2B9CA6A1A6D6FABE6"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_1304BE9E0CC04DEBBF0A5E671E7EE818" name="4: calculateSlaDeadlines(slaTier, severity)" sendEvent="EAID_LL_742F70BBF68F4D87823EFE959E55521D" receiveEvent="EAID_LL_98299D444B244360A393F66466A761B5"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_3ED17C948E5A48CC80B88229A3A0A4B1" name="5: Return { responseDeadline, resolutionDeadline }" sendEvent="EAID_LL_98299D444B244360A393F66466A761B5" receiveEvent="EAID_LL_742F70BBF68F4D87823EFE959E55521D"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_8F51B92CA0B64ADF84AEFC6F1503D4DE" name="6: INSERT INTO tickets &amp; UPDATE customers SET quota -= 1" sendEvent="EAID_LL_742F70BBF68F4D87823EFE959E55521D" receiveEvent="EAID_LL_2542705467584BE2B9CA6A1A6D6FABE6"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_D46D1CDD1E044CEB8F0FECBBB3E3AC12" name="7: HTTP 201 Created { ticketId, ticketNumber }" sendEvent="EAID_LL_742F70BBF68F4D87823EFE959E55521D" receiveEvent="EAID_LL_DACD96847B3B4797A8E1B3406746EFA8"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_6B2412743AB1440E9AABD0AE035DB1BE" name="8: Redirect ke Detail Tiket &amp; Toast &#x27;Tiket Diterbitkan&#x27;" sendEvent="EAID_LL_DACD96847B3B4797A8E1B3406746EFA8" receiveEvent="EAID_LL_929559E52606408898FD83C9D7777509"/>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Interaction" xmi:id="EAID_SEQ_06_DISPATCH" name="Sequence Diagram: 06. Penugasan Engineer Pelaksana &amp; Eskalasi Multi-Tier Kasus" visibility="public">
+          <lifeline xmi:type="uml:Lifeline" xmi:id="EAID_LL_8E389527CE2E499180D4736616C6A8A8" name="Admin Helpdesk" visibility="public"/>
+          <lifeline xmi:type="uml:Lifeline" xmi:id="EAID_LL_5239256E7245470F8DEBE62E2F7D9BCA" name=":TicketDetailView" visibility="public"/>
+          <lifeline xmi:type="uml:Lifeline" xmi:id="EAID_LL_1514D8BD2A4A46ECB319325A02642F0D" name=":TicketController" visibility="public"/>
+          <lifeline xmi:type="uml:Lifeline" xmi:id="EAID_LL_7B67DC56AF04436F9BCF679F6A04BC6E" name=":TicketService" visibility="public"/>
+          <lifeline xmi:type="uml:Lifeline" xmi:id="EAID_LL_844EC8923E3340349BEE62CEE9582553" name=":Database (MySQL)" visibility="public"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_62EF6A92E3A1495691C703F0550542C6" name="1: Pilih IT Support Engineer &amp; klik &#x27;Tugaskan&#x27;" sendEvent="EAID_LL_8E389527CE2E499180D4736616C6A8A8" receiveEvent="EAID_LL_5239256E7245470F8DEBE62E2F7D9BCA"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_560065CADA2948EB93A7EC3DE945AA78" name="2: PUT /api/tickets/:id/assign { engineerId }" sendEvent="EAID_LL_5239256E7245470F8DEBE62E2F7D9BCA" receiveEvent="EAID_LL_1514D8BD2A4A46ECB319325A02642F0D"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_B14BC3469E7D42558FF758E3055AE81E" name="3: assignEngineerToTicket(ticketId, engineerId)" sendEvent="EAID_LL_1514D8BD2A4A46ECB319325A02642F0D" receiveEvent="EAID_LL_7B67DC56AF04436F9BCF679F6A04BC6E"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_E674A2E522E846798ADAFB7B32364EE5" name="4: UPDATE tickets SET assignedToId, status=&#x27;ASSIGNED&#x27;" sendEvent="EAID_LL_7B67DC56AF04436F9BCF679F6A04BC6E" receiveEvent="EAID_LL_844EC8923E3340349BEE62CEE9582553"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_035B813E02BC4E42BB84F9A72BBBEFE3" name="5: INSERT INTO ticket_milestones (log dispatch)" sendEvent="EAID_LL_7B67DC56AF04436F9BCF679F6A04BC6E" receiveEvent="EAID_LL_844EC8923E3340349BEE62CEE9582553"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_57DC67C21C0F44B0B1BE361EEEBD3B5B" name="6: HTTP 200 OK { success: true, ticket }" sendEvent="EAID_LL_1514D8BD2A4A46ECB319325A02642F0D" receiveEvent="EAID_LL_5239256E7245470F8DEBE62E2F7D9BCA"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_1F9ABCDDF2FD438385577B7A7A95ED30" name="7: Render Badge ASSIGNED &amp; Toast &#x27;Teknisi Ditugaskan&#x27;" sendEvent="EAID_LL_5239256E7245470F8DEBE62E2F7D9BCA" receiveEvent="EAID_LL_8E389527CE2E499180D4736616C6A8A8"/>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Interaction" xmi:id="EAID_SEQ_07_DASHBOARD" name="Sequence Diagram: 07. Monitoring Dashboard SLA &amp; Countdown Timer Real-time" visibility="public">
+          <lifeline xmi:type="uml:Lifeline" xmi:id="EAID_LL_088A6E19CF1B4A51B2000CDACB6B08ED" name="Admin Helpdesk" visibility="public"/>
+          <lifeline xmi:type="uml:Lifeline" xmi:id="EAID_LL_2BC7B7BEE35549F8A8E40DD307842824" name=":DashboardView (SPA)" visibility="public"/>
+          <lifeline xmi:type="uml:Lifeline" xmi:id="EAID_LL_F4E4F852828B4892A2170B98AB0A04A0" name=":DashboardController" visibility="public"/>
+          <lifeline xmi:type="uml:Lifeline" xmi:id="EAID_LL_2D061523F5D5403EA9D0BF5F7CE9FB6E" name=":SlaService" visibility="public"/>
+          <lifeline xmi:type="uml:Lifeline" xmi:id="EAID_LL_3FB6FFA4E41748F0B9FEFD9C07A68640" name=":Database (MySQL)" visibility="public"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_5E303C90F0C544F59F03F03C4F3B1CD1" name="1: Akses halaman dashboard utama Helpdesk SLA" sendEvent="EAID_LL_088A6E19CF1B4A51B2000CDACB6B08ED" receiveEvent="EAID_LL_2BC7B7BEE35549F8A8E40DD307842824"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_C172E438D8574DB28D940F4C47366D4D" name="2: GET /api/dashboard/sla-metrics" sendEvent="EAID_LL_2BC7B7BEE35549F8A8E40DD307842824" receiveEvent="EAID_LL_F4E4F852828B4892A2170B98AB0A04A0"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_6C492404599F4FAFAE28896656D60056" name="3: getAggregatedMetricsAndActiveTickets()" sendEvent="EAID_LL_F4E4F852828B4892A2170B98AB0A04A0" receiveEvent="EAID_LL_2D061523F5D5403EA9D0BF5F7CE9FB6E"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_793D842C0A50466F8AC3A0F069D4EE82" name="4: SELECT * FROM tickets WHERE status != &#x27;CLOSED&#x27;" sendEvent="EAID_LL_2D061523F5D5403EA9D0BF5F7CE9FB6E" receiveEvent="EAID_LL_3FB6FFA4E41748F0B9FEFD9C07A68640"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_CF5C285959024979B071BE25549D25D6" name="5: computeRemainingSlaAndComplianceRate()" sendEvent="EAID_LL_2D061523F5D5403EA9D0BF5F7CE9FB6E" receiveEvent="EAID_LL_2D061523F5D5403EA9D0BF5F7CE9FB6E"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_F39A4D29A8C54182A5EECF7F4B5BFEB4" name="6: HTTP 200 OK (SLA Summary Metrics JSON)" sendEvent="EAID_LL_F4E4F852828B4892A2170B98AB0A04A0" receiveEvent="EAID_LL_2BC7B7BEE35549F8A8E40DD307842824"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_494906C0DEE9458DA0FE45CDF3652FE1" name="7: Tampilkan Dashboard Visual (Badge Alarm &amp;lt; 1 Jam)" sendEvent="EAID_LL_2BC7B7BEE35549F8A8E40DD307842824" receiveEvent="EAID_LL_088A6E19CF1B4A51B2000CDACB6B08ED"/>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Interaction" xmi:id="EAID_SEQ_08_CLOSING" name="Sequence Diagram: 08. Verifikasi Hasil Perbaikan &amp; Penutupan Tiket (Closing)" visibility="public">
+          <lifeline xmi:type="uml:Lifeline" xmi:id="EAID_LL_CF54E3BADF904634B9FB9D208E4E9541" name="Admin Helpdesk" visibility="public"/>
+          <lifeline xmi:type="uml:Lifeline" xmi:id="EAID_LL_320F3DB9F6BA458EB22FCA1C586483C7" name=":TicketDetailView" visibility="public"/>
+          <lifeline xmi:type="uml:Lifeline" xmi:id="EAID_LL_D81C637CFFE04C66B9F4B00AF856C219" name=":TicketController" visibility="public"/>
+          <lifeline xmi:type="uml:Lifeline" xmi:id="EAID_LL_82CB7490B33B477FA82C876B2E169E53" name=":TicketService" visibility="public"/>
+          <lifeline xmi:type="uml:Lifeline" xmi:id="EAID_LL_297975C82CEB40D9A82363A15A47158A" name=":Database (MySQL)" visibility="public"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_BE5D28EE9DB447B8AC277CBF23AE8338" name="1: Review bukti perbaikan &amp; klik &#x27;Tutup Tiket&#x27;" sendEvent="EAID_LL_CF54E3BADF904634B9FB9D208E4E9541" receiveEvent="EAID_LL_320F3DB9F6BA458EB22FCA1C586483C7"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_01547489394044D38F3FB52C1F6D062F" name="2: PUT /api/tickets/:id/close" sendEvent="EAID_LL_320F3DB9F6BA458EB22FCA1C586483C7" receiveEvent="EAID_LL_D81C637CFFE04C66B9F4B00AF856C219"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_41020B7277FD4AEE9043556A0D43DECC" name="3: executeTicketClosing(ticketId, adminId)" sendEvent="EAID_LL_D81C637CFFE04C66B9F4B00AF856C219" receiveEvent="EAID_LL_82CB7490B33B477FA82C876B2E169E53"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_B64C270465B548CDAF6BB587AC2F6759" name="4: UPDATE tickets SET status = &#x27;CLOSED&#x27;, closedAt = NOW()" sendEvent="EAID_LL_82CB7490B33B477FA82C876B2E169E53" receiveEvent="EAID_LL_297975C82CEB40D9A82363A15A47158A"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_4A543D4BFCAA4016A3C18CB76B063343" name="5: INSERT INTO audit_logs (&#x27;TICKET_CLOSED&#x27;)" sendEvent="EAID_LL_82CB7490B33B477FA82C876B2E169E53" receiveEvent="EAID_LL_297975C82CEB40D9A82363A15A47158A"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_5D3F7B98A4164AFEAAA15A21D0A83EDC" name="6: HTTP 200 OK (Tiket Resmi Ditutup)" sendEvent="EAID_LL_D81C637CFFE04C66B9F4B00AF856C219" receiveEvent="EAID_LL_320F3DB9F6BA458EB22FCA1C586483C7"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_5EB2AF3BE8984168A356FC565FFCE239" name="7: Kunci Form Tiket Permanen &amp; Tampilkan Badge CLOSED" sendEvent="EAID_LL_320F3DB9F6BA458EB22FCA1C586483C7" receiveEvent="EAID_LL_CF54E3BADF904634B9FB9D208E4E9541"/>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Interaction" xmi:id="EAID_SEQ_09_SMTP" name="Sequence Diagram: 09. Konfigurasi Universal SMTP Gateway &amp; Kredensial Port" visibility="public">
+          <lifeline xmi:type="uml:Lifeline" xmi:id="EAID_LL_CEF11193A9EB474DB5FDEFA2DD266138" name="Admin Helpdesk" visibility="public"/>
+          <lifeline xmi:type="uml:Lifeline" xmi:id="EAID_LL_4203D200481B40479B4056AC233382F8" name=":SettingsView (Vue)" visibility="public"/>
+          <lifeline xmi:type="uml:Lifeline" xmi:id="EAID_LL_B7B74FE4A54743BBA74C68C354E337DF" name=":MailController" visibility="public"/>
+          <lifeline xmi:type="uml:Lifeline" xmi:id="EAID_LL_1D57847A80434730886E1C3BEA26FB54" name=":NodemailerService" visibility="public"/>
+          <lifeline xmi:type="uml:Lifeline" xmi:id="EAID_LL_51F216F11C2B4DCC9BB39D9962E01974" name=":UniversalSmtpServer" visibility="public"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_B56B03FE929C4D12A09FAD0DDE46B623" name="1: Input Host, Port (587 TLS), User &amp; klik &#x27;Test&#x27;" sendEvent="EAID_LL_CEF11193A9EB474DB5FDEFA2DD266138" receiveEvent="EAID_LL_4203D200481B40479B4056AC233382F8"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_9285F5E382D641AE8F687064BF986EDD" name="2: POST /api/settings/smtp/test" sendEvent="EAID_LL_4203D200481B40479B4056AC233382F8" receiveEvent="EAID_LL_B7B74FE4A54743BBA74C68C354E337DF"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_43078D5F8EDB4A82BF1F449BC8EB0D8F" name="3: verifyConnection(smtpConfig)" sendEvent="EAID_LL_B7B74FE4A54743BBA74C68C354E337DF" receiveEvent="EAID_LL_1D57847A80434730886E1C3BEA26FB54"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_833570F59DFC438FB6382D34FE84BEE0" name="4: TCP Handshake &amp; AUTH LOGIN (Port 587 STARTTLS)" sendEvent="EAID_LL_1D57847A80434730886E1C3BEA26FB54" receiveEvent="EAID_LL_51F216F11C2B4DCC9BB39D9962E01974"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_A713162CE1DD4B798D3436DAF557EC7B" name="5: 250 OK / 235 Authentication Successful" sendEvent="EAID_LL_51F216F11C2B4DCC9BB39D9962E01974" receiveEvent="EAID_LL_1D57847A80434730886E1C3BEA26FB54"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_03553555992D42BE96AB861D15D0D5A3" name="6: HTTP 200 OK (Indikator Verified Hijau)" sendEvent="EAID_LL_B7B74FE4A54743BBA74C68C354E337DF" receiveEvent="EAID_LL_4203D200481B40479B4056AC233382F8"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_20CB595BC1334961A066836BE58637B5" name="7: PUT /api/settings/smtp (Save Settings)" sendEvent="EAID_LL_4203D200481B40479B4056AC233382F8" receiveEvent="EAID_LL_B7B74FE4A54743BBA74C68C354E337DF"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_EF17929A0FE44710BEC9C2E0A8AFDE60" name="8: Tampilkan Toast &#x27;Gateway SMTP Aktif Siap Blast Email&#x27;" sendEvent="EAID_LL_4203D200481B40479B4056AC233382F8" receiveEvent="EAID_LL_CEF11193A9EB474DB5FDEFA2DD266138"/>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Interaction" xmi:id="EAID_SEQ_10_REPORT" name="Sequence Diagram: 10. Export Laporan Eksekutif SLA &amp; Audit Trail Keamanan" visibility="public">
+          <lifeline xmi:type="uml:Lifeline" xmi:id="EAID_LL_ABFD62A55B5B446281AB8552D3081520" name="Admin Helpdesk" visibility="public"/>
+          <lifeline xmi:type="uml:Lifeline" xmi:id="EAID_LL_840BA2FEFF4243A78AAEFE98C04CFAC3" name=":ReportsView (Vue)" visibility="public"/>
+          <lifeline xmi:type="uml:Lifeline" xmi:id="EAID_LL_83EEF2FA0A62418095D0CC3230F39EB4" name=":ReportController" visibility="public"/>
+          <lifeline xmi:type="uml:Lifeline" xmi:id="EAID_LL_D98D38DEEAFE4BAD8526696879240831" name=":ReportingEngine" visibility="public"/>
+          <lifeline xmi:type="uml:Lifeline" xmi:id="EAID_LL_0854436B00A3424E93C3D8D27897428A" name=":Database (MySQL)" visibility="public"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_3F9EED9FD8694A62A6A8753D7BA20DED" name="1: Pilih Rentang Tanggal, Filter Pelanggan &amp; Format XLSX" sendEvent="EAID_LL_ABFD62A55B5B446281AB8552D3081520" receiveEvent="EAID_LL_840BA2FEFF4243A78AAEFE98C04CFAC3"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_74389013289E48A09F2D5B865A1762F5" name="2: GET /api/reports/tickets/export?params" sendEvent="EAID_LL_840BA2FEFF4243A78AAEFE98C04CFAC3" receiveEvent="EAID_LL_83EEF2FA0A62418095D0CC3230F39EB4"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_F8A3F086E6F34D17A3E454CE80B013FF" name="3: generateExcelReport(filters)" sendEvent="EAID_LL_83EEF2FA0A62418095D0CC3230F39EB4" receiveEvent="EAID_LL_D98D38DEEAFE4BAD8526696879240831"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_8392B27557B84E5FAA36A1BF13989703" name="4: SELECT tickets JOIN milestones JOIN customers" sendEvent="EAID_LL_D98D38DEEAFE4BAD8526696879240831" receiveEvent="EAID_LL_0854436B00A3424E93C3D8D27897428A"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_3CB7C52BBC7041AA8FB70C366E743D0E" name="5: INSERT INTO audit_logs (&#x27;EXPORT_SLA_REPORT&#x27;)" sendEvent="EAID_LL_D98D38DEEAFE4BAD8526696879240831" receiveEvent="EAID_LL_0854436B00A3424E93C3D8D27897428A"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_C101461AAFAD4DE29321EC44DB488292" name="6: Stream binary (Content-Disposition: attachment)" sendEvent="EAID_LL_83EEF2FA0A62418095D0CC3230F39EB4" receiveEvent="EAID_LL_840BA2FEFF4243A78AAEFE98C04CFAC3"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_0DDAC9EA7B97478BAB9E058132F91B5E" name="7: Berkas Laporan Eksekutif Terunduh Otomatis" sendEvent="EAID_LL_840BA2FEFF4243A78AAEFE98C04CFAC3" receiveEvent="EAID_LL_ABFD62A55B5B446281AB8552D3081520"/>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Interaction" xmi:id="EAID_SEQ_11_TRACKING" name="Sequence Diagram: 11. Monitoring Tiket Real-time via Secure Token Magic Link" visibility="public">
+          <lifeline xmi:type="uml:Lifeline" xmi:id="EAID_LL_19667497E28B4842BCD3BFBE725CE567" name="Customer PIC" visibility="public"/>
+          <lifeline xmi:type="uml:Lifeline" xmi:id="EAID_LL_CA26A1DD2F64447580A37A1E6EB8B68B" name=":PublicTrackView" visibility="public"/>
+          <lifeline xmi:type="uml:Lifeline" xmi:id="EAID_LL_668DF739448F483587071E6253BBEA59" name=":PublicTrackController" visibility="public"/>
+          <lifeline xmi:type="uml:Lifeline" xmi:id="EAID_LL_87090E757F4A4E4AA8131A765C9606DC" name=":TicketService" visibility="public"/>
+          <lifeline xmi:type="uml:Lifeline" xmi:id="EAID_LL_FBC202E828D249ACB513CCB364821F68" name=":Database (MySQL)" visibility="public"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_0EFDC10220C14399B8EB2306B4F6AE4C" name="1: Klik tautan Magic Link publik (/track/:token)" sendEvent="EAID_LL_19667497E28B4842BCD3BFBE725CE567" receiveEvent="EAID_LL_CA26A1DD2F64447580A37A1E6EB8B68B"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_94A0F3EB68B249F48264D408B7EBE50C" name="2: GET /api/tickets/track/:token" sendEvent="EAID_LL_CA26A1DD2F64447580A37A1E6EB8B68B" receiveEvent="EAID_LL_668DF739448F483587071E6253BBEA59"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_35A6CA055CAE4E4192C5A1D75E0D53BF" name="3: getTicketByTrackingToken(token)" sendEvent="EAID_LL_668DF739448F483587071E6253BBEA59" receiveEvent="EAID_LL_87090E757F4A4E4AA8131A765C9606DC"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_410027DF311D4A93B884A9B7627DFD90" name="4: findUnique({ where: { trackingToken } })" sendEvent="EAID_LL_87090E757F4A4E4AA8131A765C9606DC" receiveEvent="EAID_LL_FBC202E828D249ACB513CCB364821F68"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_C3F8F0AB0A1B4AE4B2C9450EABDD84F8" name="5: sanitizePublicPayload(ticketRecord)" sendEvent="EAID_LL_87090E757F4A4E4AA8131A765C9606DC" receiveEvent="EAID_LL_668DF739448F483587071E6253BBEA59"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_6C9B37AE134044C1BB58DA6D833F14A0" name="6: HTTP 200 OK { ticket, milestones, slaCountdown }" sendEvent="EAID_LL_668DF739448F483587071E6253BBEA59" receiveEvent="EAID_LL_CA26A1DD2F64447580A37A1E6EB8B68B"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_1FCECD83ED9F459BBF08666FE00A804E" name="7: Tampilkan Linimasa Diagnostik &amp; Live Countdown" sendEvent="EAID_LL_CA26A1DD2F64447580A37A1E6EB8B68B" receiveEvent="EAID_LL_19667497E28B4842BCD3BFBE725CE567"/>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Interaction" xmi:id="EAID_SEQ_12_CONFIRM" name="Sequence Diagram: 12. Verifikasi Hasil Perbaikan &amp; Konfirmasi Selesai" visibility="public">
+          <lifeline xmi:type="uml:Lifeline" xmi:id="EAID_LL_0D77C8B2E7DD4E92B5AD82FE9A68096D" name="Customer PIC" visibility="public"/>
+          <lifeline xmi:type="uml:Lifeline" xmi:id="EAID_LL_DDA7541FD976403C9B8FA2F554109582" name=":PublicTrackView" visibility="public"/>
+          <lifeline xmi:type="uml:Lifeline" xmi:id="EAID_LL_0F3944505D1349DABA51EF1C773DA6BB" name=":PublicTrackController" visibility="public"/>
+          <lifeline xmi:type="uml:Lifeline" xmi:id="EAID_LL_D9015EEDE3DC443BB580A9CDC143C49D" name=":TicketService" visibility="public"/>
+          <lifeline xmi:type="uml:Lifeline" xmi:id="EAID_LL_91008434912C4397A90293FC64135EA1" name=":Database (MySQL)" visibility="public"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_6F82DFD578B14B68985DA58836EF065D" name="1: Review status tiket RESOLVED &amp; klik &#x27;Konfirmasi&#x27;" sendEvent="EAID_LL_0D77C8B2E7DD4E92B5AD82FE9A68096D" receiveEvent="EAID_LL_DDA7541FD976403C9B8FA2F554109582"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_09115EA04BD042A8A824A9B89D0EC2E6" name="2: PUT /api/tickets/track/:token/confirm" sendEvent="EAID_LL_DDA7541FD976403C9B8FA2F554109582" receiveEvent="EAID_LL_0F3944505D1349DABA51EF1C773DA6BB"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_1E898975834047E08093F91CEE651463" name="3: confirmCustomerResolution(token)" sendEvent="EAID_LL_0F3944505D1349DABA51EF1C773DA6BB" receiveEvent="EAID_LL_D9015EEDE3DC443BB580A9CDC143C49D"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_7C7A3D46B8A140FFB9F80368CCEE2BE1" name="4: UPDATE tickets SET customerConfirmed=1, confirmedAt=NOW()" sendEvent="EAID_LL_D9015EEDE3DC443BB580A9CDC143C49D" receiveEvent="EAID_LL_91008434912C4397A90293FC64135EA1"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_C2CC5EB7665A4E3BAA117B88D5F8A886" name="5: INSERT INTO ticket_milestones (log konfirmasi)" sendEvent="EAID_LL_D9015EEDE3DC443BB580A9CDC143C49D" receiveEvent="EAID_LL_91008434912C4397A90293FC64135EA1"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_CDB8C904CC1E4EE1AE76FC54E0C86C13" name="6: HTTP 200 OK (Konfirmasi Tercatat)" sendEvent="EAID_LL_0F3944505D1349DABA51EF1C773DA6BB" receiveEvent="EAID_LL_DDA7541FD976403C9B8FA2F554109582"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_8A3762621DB9404EAA59FC95BAAB6C18" name="7: Render Badge &#x27;Layanan Terverifikasi Selesai oleh Klien&#x27;" sendEvent="EAID_LL_DDA7541FD976403C9B8FA2F554109582" receiveEvent="EAID_LL_0D77C8B2E7DD4E92B5AD82FE9A68096D"/>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Interaction" xmi:id="EAID_SEQ_13_MILESTONE" name="Sequence Diagram: 13. Update Milestone Penanganan dengan Progress % &amp; Bukti Foto" visibility="public">
+          <lifeline xmi:type="uml:Lifeline" xmi:id="EAID_LL_122AAD5BF80E4E64B072AD3E2EA3E318" name="IT Support Engineer" visibility="public"/>
+          <lifeline xmi:type="uml:Lifeline" xmi:id="EAID_LL_6D42D34DAC534266ADA17C518D27B504" name=":TicketDetailView" visibility="public"/>
+          <lifeline xmi:type="uml:Lifeline" xmi:id="EAID_LL_A8EFC2341E7B40BE811FCA326866CDDE" name=":TicketController" visibility="public"/>
+          <lifeline xmi:type="uml:Lifeline" xmi:id="EAID_LL_4ED89541A13C44948BB216F2E32AD76A" name=":MulterStorage" visibility="public"/>
+          <lifeline xmi:type="uml:Lifeline" xmi:id="EAID_LL_31BFE42EF05E43549481DBCAA440EC7C" name=":Database (MySQL)" visibility="public"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_19CECA7F3C0C45809A52A05346791038" name="1: Input progres %, catatan &amp; pilih berkas foto" sendEvent="EAID_LL_122AAD5BF80E4E64B072AD3E2EA3E318" receiveEvent="EAID_LL_6D42D34DAC534266ADA17C518D27B504"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_9196B240AF9C434281A491E29601ADC0" name="2: compressImageFile(file) &amp;lt; 400KB Canvas API" sendEvent="EAID_LL_6D42D34DAC534266ADA17C518D27B504" receiveEvent="EAID_LL_6D42D34DAC534266ADA17C518D27B504"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_AD633CDEBAE940EDAF06595AF7790D57" name="3: POST /api/tickets/:id/milestones (FormData)" sendEvent="EAID_LL_6D42D34DAC534266ADA17C518D27B504" receiveEvent="EAID_LL_A8EFC2341E7B40BE811FCA326866CDDE"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_C4987D83F8964D1BACF990F2954CF1C3" name="4: upload.single(&#x27;proofFile&#x27;)" sendEvent="EAID_LL_A8EFC2341E7B40BE811FCA326866CDDE" receiveEvent="EAID_LL_4ED89541A13C44948BB216F2E32AD76A"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_9EFF926960644A9DA309D45891D899CB" name="5: INSERT INTO ticket_milestones" sendEvent="EAID_LL_A8EFC2341E7B40BE811FCA326866CDDE" receiveEvent="EAID_LL_31BFE42EF05E43549481DBCAA440EC7C"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_D3DCD72A64AE4B7D9D7706CC8B4B5591" name="6: HTTP 201 Created { milestone: newRecord }" sendEvent="EAID_LL_A8EFC2341E7B40BE811FCA326866CDDE" receiveEvent="EAID_LL_6D42D34DAC534266ADA17C518D27B504"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_4B904DC8A87C40DC8D21EB7A028FB91C" name="7: Tampilkan Toast Sukses &amp; Render Foto Bukti di Linimasa" sendEvent="EAID_LL_6D42D34DAC534266ADA17C518D27B504" receiveEvent="EAID_LL_122AAD5BF80E4E64B072AD3E2EA3E318"/>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Interaction" xmi:id="EAID_SEQ_14_PAUSE_RESUME" name="Sequence Diagram: 14. Manajemen Pause &amp; Resume SLA Timer (Kendala Eksternal)" visibility="public">
+          <lifeline xmi:type="uml:Lifeline" xmi:id="EAID_LL_CC785CB06097481FAF7FA4B9418CDBC8" name="IT Support Engineer" visibility="public"/>
+          <lifeline xmi:type="uml:Lifeline" xmi:id="EAID_LL_ABFD77D314DC43B3A6FCA6A172CB82B3" name=":TicketDetailView" visibility="public"/>
+          <lifeline xmi:type="uml:Lifeline" xmi:id="EAID_LL_4C01C38A8D4D40D59873EBC15797234F" name=":TicketController" visibility="public"/>
+          <lifeline xmi:type="uml:Lifeline" xmi:id="EAID_LL_0D49BCC8B05A4A98AA88CA5BC28EC07A" name=":SlaService" visibility="public"/>
+          <lifeline xmi:type="uml:Lifeline" xmi:id="EAID_LL_343ED266F2D046FF8FED54E4689822AE" name=":Database (MySQL)" visibility="public"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_B157B450C31F429BA19F43A73E99CDE4" name="1: Klik &#x27;Pause SLA&#x27; &amp; pilih alasan hold (Part Indent)" sendEvent="EAID_LL_CC785CB06097481FAF7FA4B9418CDBC8" receiveEvent="EAID_LL_ABFD77D314DC43B3A6FCA6A172CB82B3"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_93598A308BC3430BACCFFA6A01722D85" name="2: POST /api/tickets/:id/pause-sla { pauseReason }" sendEvent="EAID_LL_ABFD77D314DC43B3A6FCA6A172CB82B3" receiveEvent="EAID_LL_4C01C38A8D4D40D59873EBC15797234F"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_4E3CF43105CE4AC5B34F8FC6ECE8DEB4" name="3: executePauseSla(ticketId, reason)" sendEvent="EAID_LL_4C01C38A8D4D40D59873EBC15797234F" receiveEvent="EAID_LL_0D49BCC8B05A4A98AA88CA5BC28EC07A"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_FB7B466481E54A1198037C83975DC3BB" name="4: UPDATE tickets SET isPaused=1 &amp; INSERT sla_hold_logs" sendEvent="EAID_LL_0D49BCC8B05A4A98AA88CA5BC28EC07A" receiveEvent="EAID_LL_343ED266F2D046FF8FED54E4689822AE"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_A5AA27F76E164D80A160FE4C44F60C76" name="5: HTTP 200 OK (Status PAUSED, Countdown Berhenti)" sendEvent="EAID_LL_4C01C38A8D4D40D59873EBC15797234F" receiveEvent="EAID_LL_ABFD77D314DC43B3A6FCA6A172CB82B3"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_CD2FD6E76F4743D095A7D7D92714533B" name="6: Kendala teratasi &amp; klik &#x27;Resume SLA&#x27;" sendEvent="EAID_LL_CC785CB06097481FAF7FA4B9418CDBC8" receiveEvent="EAID_LL_ABFD77D314DC43B3A6FCA6A172CB82B3"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_51751853A8694DD7B857F9E6B47FB3EC" name="7: POST /api/tickets/:id/resume-sla" sendEvent="EAID_LL_ABFD77D314DC43B3A6FCA6A172CB82B3" receiveEvent="EAID_LL_4C01C38A8D4D40D59873EBC15797234F"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_7B0DD61E12314CC887BF7DC690D7D2C8" name="8: UPDATE tickets SET isPaused=0, totalPausedDurationSec += diff" sendEvent="EAID_LL_4C01C38A8D4D40D59873EBC15797234F" receiveEvent="EAID_LL_343ED266F2D046FF8FED54E4689822AE"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_C0F0F0E3EB354825A5A2BC9FFECB4FC2" name="9: Hitung Mundur SLA Timer Berlanjut Normal" sendEvent="EAID_LL_ABFD77D314DC43B3A6FCA6A172CB82B3" receiveEvent="EAID_LL_CC785CB06097481FAF7FA4B9418CDBC8"/>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Interaction" xmi:id="EAID_SEQ_15_KB" name="Sequence Diagram: 15. Akses &amp; Pengelolaan SOP Knowledge Base Runbook" visibility="public">
+          <lifeline xmi:type="uml:Lifeline" xmi:id="EAID_LL_C50A5319DC404FD9AB3FE352C4F7AEF2" name="IT Support Engineer" visibility="public"/>
+          <lifeline xmi:type="uml:Lifeline" xmi:id="EAID_LL_BD30148A92354DA2839E5E1D8EACE927" name=":KnowledgeBaseView" visibility="public"/>
+          <lifeline xmi:type="uml:Lifeline" xmi:id="EAID_LL_1DA74326B55741AC92B3829FD89E6F30" name=":KbController" visibility="public"/>
+          <lifeline xmi:type="uml:Lifeline" xmi:id="EAID_LL_08226B4A10B0415EA91D01863048152D" name=":MulterUploadService" visibility="public"/>
+          <lifeline xmi:type="uml:Lifeline" xmi:id="EAID_LL_55EBB8501A0C4ECA8AEFEBBFB512C172" name=":Database (MySQL)" visibility="public"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_59F1BD3AEBA8424293888B0AD1837F52" name="1: Isi Judul SOP, Kategori &amp; Pilih Berkas (PDF/Word)" sendEvent="EAID_LL_C50A5319DC404FD9AB3FE352C4F7AEF2" receiveEvent="EAID_LL_BD30148A92354DA2839E5E1D8EACE927"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_D952083237B5464F8738ED18C3F65588" name="2: POST /api/knowledge-base (Multipart FormData)" sendEvent="EAID_LL_BD30148A92354DA2839E5E1D8EACE927" receiveEvent="EAID_LL_1DA74326B55741AC92B3829FD89E6F30"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_FFB70040E28C4D65B0A08EFCF87EE6B1" name="3: upload.single(&#x27;document&#x27;)" sendEvent="EAID_LL_1DA74326B55741AC92B3829FD89E6F30" receiveEvent="EAID_LL_08226B4A10B0415EA91D01863048152D"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_FACC2FBD888C4615BDD90D0FCC2CBCD3" name="4: generateKbCode() (&#x27;KB-1025&#x27;)" sendEvent="EAID_LL_1DA74326B55741AC92B3829FD89E6F30" receiveEvent="EAID_LL_1DA74326B55741AC92B3829FD89E6F30"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_2B911056621F458D8C6D875B81FDC82C" name="5: INSERT INTO knowledge_base" sendEvent="EAID_LL_1DA74326B55741AC92B3829FD89E6F30" receiveEvent="EAID_LL_55EBB8501A0C4ECA8AEFEBBFB512C172"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_108A4975FC0C43A390014101B308D09A" name="6: HTTP 201 Created { article: newKbArticleRecord }" sendEvent="EAID_LL_1DA74326B55741AC92B3829FD89E6F30" receiveEvent="EAID_LL_BD30148A92354DA2839E5E1D8EACE927"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_F13E5D099B10406DA2EF72827CC9F377" name="7: Tampilkan Toast &#x27;SOP Knowledge Base Berhasil Diterbitkan&#x27;" sendEvent="EAID_LL_BD30148A92354DA2839E5E1D8EACE927" receiveEvent="EAID_LL_C50A5319DC404FD9AB3FE352C4F7AEF2"/>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Interaction" xmi:id="EAID_SEQ_16_RESOLVE" name="Sequence Diagram: 16. Penyelesaian Tiket (RCA &amp; Solusi Permanen)" visibility="public">
+          <lifeline xmi:type="uml:Lifeline" xmi:id="EAID_LL_EE6D8B1F17E845438873155878CE3481" name="IT Support Engineer" visibility="public"/>
+          <lifeline xmi:type="uml:Lifeline" xmi:id="EAID_LL_CEEDED98BD8F44169C151FD3505837EF" name=":TicketDetailView" visibility="public"/>
+          <lifeline xmi:type="uml:Lifeline" xmi:id="EAID_LL_CE4A563DAD524021BB135370F6C8457A" name=":TicketController" visibility="public"/>
+          <lifeline xmi:type="uml:Lifeline" xmi:id="EAID_LL_DC0E4B6BA66646CCB8158A89B39B854D" name=":SlaService" visibility="public"/>
+          <lifeline xmi:type="uml:Lifeline" xmi:id="EAID_LL_03A0C60E03F04BCBAE9144FCE88E97EB" name=":Database (MySQL)" visibility="public"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_546F0BA8BDB74E9DA3C073EB77C15FEC" name="1: Selesaikan perbaikan, isi RCA &amp; tindakan pencegahan" sendEvent="EAID_LL_EE6D8B1F17E845438873155878CE3481" receiveEvent="EAID_LL_CEEDED98BD8F44169C151FD3505837EF"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_F99ECF6DCD0440C09FFADB932453A86B" name="2: PUT /api/tickets/:id/resolve { rootCause, resolution }" sendEvent="EAID_LL_CEEDED98BD8F44169C151FD3505837EF" receiveEvent="EAID_LL_CE4A563DAD524021BB135370F6C8457A"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_C5DA9C68FE0942A682299128D19BBE3B" name="3: resolveTicketAndLockSla(ticketId, payload)" sendEvent="EAID_LL_CE4A563DAD524021BB135370F6C8457A" receiveEvent="EAID_LL_DC0E4B6BA66646CCB8158A89B39B854D"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_8F8E4C52A2DF480C94F74079EF69D8A4" name="4: UPDATE tickets SET status=&#x27;RESOLVED&#x27;, resolvedAt=NOW()" sendEvent="EAID_LL_DC0E4B6BA66646CCB8158A89B39B854D" receiveEvent="EAID_LL_03A0C60E03F04BCBAE9144FCE88E97EB"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_464F25C7A93C49F4AFF4934F18A2A91E" name="5: INSERT INTO ticket_milestones (progress=100%, RCA)" sendEvent="EAID_LL_DC0E4B6BA66646CCB8158A89B39B854D" receiveEvent="EAID_LL_03A0C60E03F04BCBAE9144FCE88E97EB"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_1DEE0D96AF5D489F91F3CE7372A537B9" name="6: HTTP 200 OK (Status RESOLVED, SLA Achieved)" sendEvent="EAID_LL_CE4A563DAD524021BB135370F6C8457A" receiveEvent="EAID_LL_CEEDED98BD8F44169C151FD3505837EF"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_A21FAD7970474277B9D66AA942990B86" name="7: Render Status RESOLVED &amp; Kunci Countdown SLA" sendEvent="EAID_LL_CEEDED98BD8F44169C151FD3505837EF" receiveEvent="EAID_LL_EE6D8B1F17E845438873155878CE3481"/>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Interaction" xmi:id="EAID_SEQ_17_EMAIL_NOTIF" name="Sequence Diagram: 17. Pengiriman Notifikasi Email Insiden &amp; Peringatan SLA" visibility="public">
+          <lifeline xmi:type="uml:Lifeline" xmi:id="EAID_LL_2F71710FA09E498EB23A360BDA442A32" name="System Event" visibility="public"/>
+          <lifeline xmi:type="uml:Lifeline" xmi:id="EAID_LL_A022BBBABC424C81B4FD78F65468BED4" name=":NotificationEngine" visibility="public"/>
+          <lifeline xmi:type="uml:Lifeline" xmi:id="EAID_LL_64C59FA8EDFE48929B4CE4F1594E0BE7" name=":MailController" visibility="public"/>
+          <lifeline xmi:type="uml:Lifeline" xmi:id="EAID_LL_F20A8A8DA35648E0BE342BD6940FEDCE" name=":NodemailerService" visibility="public"/>
+          <lifeline xmi:type="uml:Lifeline" xmi:id="EAID_LL_3E415161D7BB425C96F8535E7FF84450" name=":UniversalSmtpServer" visibility="public"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_D37450618693443CA4B0C0E934E04D38" name="1: Trigger Event (Tiket Baru / SLA Near-Breach / Resolved)" sendEvent="EAID_LL_2F71710FA09E498EB23A360BDA442A32" receiveEvent="EAID_LL_A022BBBABC424C81B4FD78F65468BED4"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_E31FCAE8F5CD48C2830F1A7CA837000D" name="2: dispatchEmailNotification(ticketData, eventType)" sendEvent="EAID_LL_A022BBBABC424C81B4FD78F65468BED4" receiveEvent="EAID_LL_64C59FA8EDFE48929B4CE4F1594E0BE7"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_3D3BDE07827245B9ACBEB7E81A9E80B5" name="3: prepareHtmlTemplateAndSend(mailOptions)" sendEvent="EAID_LL_64C59FA8EDFE48929B4CE4F1594E0BE7" receiveEvent="EAID_LL_F20A8A8DA35648E0BE342BD6940FEDCE"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_ED75E7AA28FD4057BA3D4CB83847D916" name="4: SMTP DATA Command via Port 587 (TLS Encrypted Handshake)" sendEvent="EAID_LL_F20A8A8DA35648E0BE342BD6940FEDCE" receiveEvent="EAID_LL_3E415161D7BB425C96F8535E7FF84450"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_37363F525DA642668396D3E253FE637E" name="5: 250 OK Message Accepted for Delivery" sendEvent="EAID_LL_3E415161D7BB425C96F8535E7FF84450" receiveEvent="EAID_LL_F20A8A8DA35648E0BE342BD6940FEDCE"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_8E032705592A462F88BA010F0CE1D5FD" name="6: Log Notifikasi Sukses Tercatat" sendEvent="EAID_LL_64C59FA8EDFE48929B4CE4F1594E0BE7" receiveEvent="EAID_LL_A022BBBABC424C81B4FD78F65468BED4"/>
+          <message xmi:type="uml:Message" xmi:id="EAID_MSG_3913E5FC91C943DBBD5EBA2905BC88B2" name="7: Email Notifikasi Insiden Terkirim ke Inbox Klien" sendEvent="EAID_LL_A022BBBABC424C81B4FD78F65468BED4" receiveEvent="EAID_LL_2F71710FA09E498EB23A360BDA442A32"/>
+        </packagedElement>
+      </packagedElement>
+      <!-- ================= 04. CLASS MODEL ================= -->
+      <packagedElement xmi:type="uml:Package" xmi:id="EAID_PKG_04_CLASS" name="04. Class Model" visibility="public">
+        <packagedElement xmi:type="uml:Class" xmi:id="EAID_CLS_987274659C84413E9FF047E09ABDF42F" name="AuthController" visibility="public">
+          <ownedOperation xmi:id="EAID_OPER_AB4B1F8A6E7D4B679F7440B17EC81255" name="login(req, res)" visibility="public"/>
+          <ownedOperation xmi:id="EAID_OPER_3AF554EA14F446FC9EF42F07132A3482" name="me(req, res)" visibility="public"/>
+          <ownedOperation xmi:id="EAID_OPER_23406062B9224A309CA85707EA2579FE" name="logout(req, res)" visibility="public"/>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Class" xmi:id="EAID_CLS_6C22E1C4513344CA851276C78E60F29E" name="UserController" visibility="public">
+          <ownedOperation xmi:id="EAID_OPER_F7E813B3AC7A4E2C8ABDF7D906C7DE44" name="getUsers(req, res)" visibility="public"/>
+          <ownedOperation xmi:id="EAID_OPER_99C86E2443B24101A977B76779697F49" name="createUser(req, res)" visibility="public"/>
+          <ownedOperation xmi:id="EAID_OPER_563DDCE557BF4C4BAAC74257B29C4A39" name="updateUser(req, res)" visibility="public"/>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Class" xmi:id="EAID_CLS_1231C85224354418934299E04E297E8B" name="CustomerController" visibility="public">
+          <ownedOperation xmi:id="EAID_OPER_F2D3846D09334BFDA8325E54758B37AE" name="getCustomers(req, res)" visibility="public"/>
+          <ownedOperation xmi:id="EAID_OPER_ADE5453844954C9E80F8E0A22033E24A" name="createCustomer(req, res)" visibility="public"/>
+          <ownedOperation xmi:id="EAID_OPER_73FE0FA0FFC1456F9F1BF28CC3B92B7D" name="addPic(req, res)" visibility="public"/>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Class" xmi:id="EAID_CLS_A3334991570A4C0686D47FE8E1F46CC8" name="TicketController" visibility="public">
+          <ownedOperation xmi:id="EAID_OPER_9FD00BE5FCCE463D868AEAB2A431804A" name="getTickets(req, res)" visibility="public"/>
+          <ownedOperation xmi:id="EAID_OPER_15A6C5CC7E1C4263879CDE32DD87E13A" name="createTicket(req, res)" visibility="public"/>
+          <ownedOperation xmi:id="EAID_OPER_80D028B8BD57491FA2591F50B50D8A28" name="assignTicket(req, res)" visibility="public"/>
+          <ownedOperation xmi:id="EAID_OPER_258847B1EE3245BBB227399E3963FD27" name="closeTicket(req, res)" visibility="public"/>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Class" xmi:id="EAID_CLS_8624D9E0F06D43C39D1BC07E17109DED" name="SlaService" visibility="public">
+          <ownedOperation xmi:id="EAID_OPER_CF76F1343EF54563BC59A20AABE08BC9" name="calculateTargetDeadlines()" visibility="public"/>
+          <ownedOperation xmi:id="EAID_OPER_85CE53B1077D47A4853A8A58683E908A" name="pauseTimer()" visibility="public"/>
+          <ownedOperation xmi:id="EAID_OPER_174C04AA10CE444880C9E47B7E80DC84" name="resumeTimer()" visibility="public"/>
+          <ownedOperation xmi:id="EAID_OPER_1DF7D4F381C84AFFA7A3DC3C9FCEC4FB" name="getComplianceMetrics()" visibility="public"/>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Class" xmi:id="EAID_CLS_05876276046D428BB47C67CF487AF579" name="MailService" visibility="public">
+          <ownedOperation xmi:id="EAID_OPER_24519B7C99984057A632873CEE0845C8" name="sendNotification()" visibility="public"/>
+          <ownedOperation xmi:id="EAID_OPER_59D56068B5FE4F049F3C8A3887FFDF03" name="testSmtpConnection()" visibility="public"/>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Class" xmi:id="EAID_CLS_E5137C7986464F4490F3BAACD3C04704" name="KnowledgeBaseController" visibility="public">
+          <ownedOperation xmi:id="EAID_OPER_41F8978B2A2D4434AD90C10A730CCEDC" name="getArticles()" visibility="public"/>
+          <ownedOperation xmi:id="EAID_OPER_39ED5F25025F4BB6905198E7E568B7C1" name="createArticle()" visibility="public"/>
+          <ownedOperation xmi:id="EAID_OPER_D7F33F6B224247D9A3D92961093AC4FF" name="uploadDoc()" visibility="public"/>
+        </packagedElement>
+      </packagedElement>
+    </packagedElement>
+  </uml:Model>
+</xmi:XMI>

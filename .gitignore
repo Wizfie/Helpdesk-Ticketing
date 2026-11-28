@@ -30,8 +30,7 @@ Thumbs.db
 ~$*
 *.tmp
 
-# Local Dev Utilities & Academic Documents (Excluded from Git repo)
-dev_utilities/
+# Local Tools & Archives (Excluded from Git repo)
 local_tools/
 _local_dev/
 *.7z
